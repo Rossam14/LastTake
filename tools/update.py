@@ -81,6 +81,7 @@ def one_line(st: dict) -> str:
 
 MY = ROOT / "my"
 SAFE = {"styles/captions/": MY / "styles" / "captions", "fonts/": MY / "fonts"}  # repo folder -> the creator's own
+GENERATED = {"uv.lock"}
 
 
 def free_name(dest: Path) -> Path:
@@ -99,6 +100,10 @@ def keep_creator_files(dirty: list[str]) -> dict[str, Path]:
     Returns {repo path: where it was kept}."""
     kept: dict[str, Path] = {}
     for f in dirty:
+        if f in GENERATED:  # rebuilt by the tools, never the creator's work
+            git("checkout", "--", f)
+            kept[f] = ROOT / f
+            continue
         dest = next((d / Path(f).name for prefix, d in SAFE.items() if f.startswith(prefix)), None)
         if dest is None:
             continue
@@ -118,7 +123,8 @@ def keep_creator_files(dirty: list[str]) -> dict[str, Path]:
         shutil.move(str(local), str(dest))
         kept[f] = dest
     for f, dest in kept.items():
-        print(f"kept your version of {f} as {dest.relative_to(ROOT).as_posix()}")
+        if f not in GENERATED:
+            print(f"kept your version of {f} as {dest.relative_to(ROOT).as_posix()}")
     return kept
 
 
@@ -156,8 +162,8 @@ def main() -> None:
     print(f"\nupdated to {version_of((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))}")
     uv = shutil.which("uv")
     if uv:
-        subprocess.run([uv, "sync", "--quiet"], cwd=ROOT)
-        subprocess.run([uv, "run", "tools/doctor.py"], cwd=ROOT)
+        subprocess.run([uv, "sync", "--frozen", "--quiet"], cwd=ROOT)  # as locked: never rewrites uv.lock
+        subprocess.run([uv, "run", "--frozen", "tools/doctor.py"], cwd=ROOT)
     else:
         print("now run: uv sync, then uv run tools/doctor.py")
 
