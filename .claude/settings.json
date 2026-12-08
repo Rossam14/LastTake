@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run tools/*)",
+      "Bash(uv sync)",
+      "Bash(ffprobe *)",
+      "PowerShell(uv run tools/*)",
+      "PowerShell(uv sync)",
+      "PowerShell(ffprobe *)"
+    ]
+  }
+}
