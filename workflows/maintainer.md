@@ -48,5 +48,14 @@ Test on both systems before a release when the change touches paths, processes o
 
 ## Releasing
 
-Tag a version (`git tag v0.2.0`) and write what changed for creators in the release notes (plain words: "captions
-can now…"). Creators update with `git pull` (or by downloading the ZIP again), then `uv sync`.
+Creators get new versions through `tools/update.py` (git pull + `uv sync` + doctor), which Claude runs before each
+new video and when they say "update Lastake". No Docker, no installer to rebuild. To publish a version:
+
+1. Bump `version` in `pyproject.toml` (0.1.0 → 0.2.0 for new features, 0.1.1 for fixes) and run `uv lock`.
+2. Add its section at the top of `CHANGELOG.md`, in plain words for creators ("captions can now…"). `update.py` shows
+   every section newer than the creator's version, so this is what they read before updating.
+3. Commit, push to `main`, tag it (`git tag v0.2.0 && git push --tags`) and make a GitHub Release from the tag with the
+   same notes.
+
+Everything on `main` reaches creators at their next update, so test before pushing (see "Testing a change"). Never
+rewrite pushed history (`push --force`): a creator's `git pull --ff-only` would refuse to update.

@@ -48,7 +48,7 @@ def by_os(mac: str, win: str) -> str:
 
 def main() -> None:
     utf8_console()
-    print(f"video-creation doctor: {platform.system()} {platform.release()} ({platform.machine()}), "
+    print(f"Lastake doctor: {platform.system()} {platform.release()} ({platform.machine()}), "
           f"Python {platform.python_version()}\n")
 
     # ffmpeg
@@ -119,9 +119,13 @@ def main() -> None:
         say("WARN", "HyperFrames skills for Claude not installed", "only needed for motion graphics",
             f"npx --yes hyperframes@{HF_VERSION} skills")
 
-    # git (to get updates)
+    # git and updates
     if not shutil.which("git"):
         say("WARN", "git not found", "needed to download updates of this repo", by_os("xcode-select --install", "winget install Git.Git"))
+    else:
+        from update import check, one_line
+        st = check(fetch_timeout=10)
+        say("WARN" if st["state"] == "behind" else "OK", one_line(st))
 
     print()
     print("All good: drop a video and ask Claude to edit it." if not problems else

@@ -61,6 +61,6 @@ completely and open it again** (same folder), then type "check my setup". Then r
 
 ## Updating later
 
-When the creator asks to update the tools: if this folder is a git clone (`git status` works), run `git pull` then
-`uv sync`, then `uv run tools/doctor.py`. If it isn't (it came from a ZIP), tell them to download the new ZIP and copy
-their `projects/` and `inbox/` folders into it.
+When the creator asks to update: `uv run tools/update.py` (shows what's new), then `uv run tools/update.py --apply`
+(see "Updates" in CLAUDE.md). A folder that came from a ZIP can't update itself: tell them to download the new ZIP and
+copy their `projects/` and `inbox/` folders into it, or offer to install with git instead (README, step 4).
