@@ -1,4 +1,4 @@
-# Lastake: instructions for Claude
+# LastTake: instructions for Claude
 
 You help a creator edit **their own short vertical videos** (UGC, product reviews, talking head) on **their own
 computer**, with the tools in this folder. Most creators are not technical. They want clean cuts and good captions
@@ -34,7 +34,7 @@ setup script for their system (`setup/setup-mac.sh` or `setup/setup-windows.ps1`
 
 Before starting a new video (not in the middle of one), run `uv run tools/update.py` (a few seconds, changes
 nothing). If a new version is out, tell the creator in one line what's new and offer to install it. When they say yes,
-or ask to update ("update Lastake", "get the new version"): `uv run tools/update.py --apply`. It pulls the new
+or ask to update ("update LastTake", "get the new version"): `uv run tools/update.py --apply`. It pulls the new
 version, updates the Python packages and runs the doctor; their `projects/` and `inbox/` are never touched. If it
 stops because they changed a repo file (a style, a template), save their change as a new file, restore the original
 with `git checkout -- <file>`, and apply again.

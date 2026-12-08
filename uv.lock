@@ -132,7 +132,7 @@ wheels = [
 ]
 
 [[package]]
-name = "lastake"
+name = "lasttake"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

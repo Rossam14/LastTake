@@ -1,4 +1,4 @@
-# Lastake
+# LastTake
 
 **Say it twice. Post it once.**
 
@@ -32,10 +32,10 @@ It is built on [HyperFrames](https://github.com/heygen-com/hyperframes) (video f
 
 1. Install [VS Code](https://code.visualstudio.com/).
 2. In VS Code, open **Extensions** (the four squares on the left), search **Claude Code**, install it and sign in.
-3. Create an empty folder, for example `Documents/Lastake`, and open it in VS Code (**File → Open Folder…**).
+3. Create an empty folder, for example `Documents/LastTake`, and open it in VS Code (**File → Open Folder…**).
 4. Open Claude Code (the Claude icon) and paste this message:
 
-   > Install Lastake from https://github.com/Rossam14/lastake into this folder: clone it with git (install git
+   > Install LastTake from https://github.com/Rossam14/LastTake into this folder: clone it with git (install git
    > first if it's missing), then read its CLAUDE.md and set everything up for me.
 
 Claude downloads the project and installs what it needs (ffmpeg, Node.js, uv, the speech model). Click **Yes** /
@@ -46,7 +46,7 @@ it again**, then tell Claude: "check my setup". When it says `All good`, you're 
 **Prefer not to use git?** On this page click **Code → Download ZIP**, unzip it in your Documents folder, open that
 folder in VS Code (step 3), and type **Set me up** in Claude Code. (With the ZIP, updates mean downloading it again.)
 
-**Updates:** Claude tells you when a new version is out. To get it, say **update Lastake**: it shows what's new
+**Updates:** Claude tells you when a new version is out. To get it, say **update LastTake**: it shows what's new
 and installs it. Your videos stay where they are.
 
 ## Your first video

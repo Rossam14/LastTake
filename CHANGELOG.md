@@ -12,4 +12,4 @@ First release.
 - Word-by-word captions in six styles, kept clear of the apps' buttons.
 - Horizontal clips made vertical by following your face; optional zooms, hook title, your own music.
 - Checks before you post: loudness, black or frozen frames, text outside the safe zone, speech without captions.
-- One-message setup on Mac and Windows; `update Lastake` to get new versions.
+- One-message setup on Mac and Windows; `update LastTake` to get new versions.

@@ -48,7 +48,7 @@ def by_os(mac: str, win: str) -> str:
 
 def main() -> None:
     utf8_console()
-    print(f"Lastake doctor: {platform.system()} {platform.release()} ({platform.machine()}), "
+    print(f"LastTake doctor: {platform.system()} {platform.release()} ({platform.machine()}), "
           f"Python {platform.python_version()}\n")
 
     # ffmpeg

@@ -49,7 +49,7 @@ Test on both systems before a release when the change touches paths, processes o
 ## Releasing
 
 Creators get new versions through `tools/update.py` (git pull + `uv sync` + doctor), which Claude runs before each
-new video and when they say "update Lastake". No Docker, no installer to rebuild. To publish a version:
+new video and when they say "update LastTake". No Docker, no installer to rebuild. To publish a version:
 
 1. Bump `version` in `pyproject.toml` (0.1.0 → 0.2.0 for new features, 0.1.1 for fixes) and run `uv lock`.
 2. Add its section at the top of `CHANGELOG.md`, in plain words for creators ("captions can now…"). `update.py` shows

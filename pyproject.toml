@@ -1,5 +1,5 @@
 [project]
-name = "lastake"
+name = "lasttake"
 version = "0.1.0"
 description = "Edit vertical videos with Claude Code: cuts, captions, reframing, render and QA, all on your own computer."
 readme = "README.md"

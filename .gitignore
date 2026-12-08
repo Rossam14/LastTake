@@ -27,3 +27,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 .claude/settings.local.json
+
+# The owner's private maintainer space: instructions for Claude, the test clip, the test and release scripts
+# (how to publish an update: dev/README.md, on the owner's computer only)
+CLAUDE.local.md
+dev/

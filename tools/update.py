@@ -1,4 +1,4 @@
-"""See whether a newer Lastake is out, and install it.
+"""See whether a newer LastTake is out, and install it.
 
   uv run tools/update.py            what's new since this computer's version (nothing changes)
   uv run tools/update.py --apply    install it: git pull, Python packages, then a setup check
@@ -69,11 +69,11 @@ def check(fetch_timeout: int = 20) -> dict:
 
 def one_line(st: dict) -> str:
     return {
-        "no-git": f"Lastake {st['local']} (from a ZIP: updates mean downloading the new ZIP)",
-        "no-remote": f"Lastake {st['local']} (not connected to GitHub: no update check)",
-        "offline": f"Lastake {st['local']} (couldn't reach GitHub to check for updates)",
-        "current": f"Lastake {st['local']}, up to date",
-        "behind": f"Lastake {st['remote']} is out (you have {st['local']}): tell Claude \"update Lastake\"",
+        "no-git": f"LastTake {st['local']} (from a ZIP: updates mean downloading the new ZIP)",
+        "no-remote": f"LastTake {st['local']} (not connected to GitHub: no update check)",
+        "offline": f"LastTake {st['local']} (couldn't reach GitHub to check for updates)",
+        "current": f"LastTake {st['local']}, up to date",
+        "behind": f"LastTake {st['remote']} is out (you have {st['local']}): tell Claude \"update LastTake\"",
     }[st["state"]]
 
 

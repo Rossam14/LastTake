@@ -28,7 +28,7 @@ fi
 BREW_LINE="eval \"\$($(command -v brew) shellenv)\""
 for rc in "$HOME/.zprofile" "$HOME/.zshrc"; do
   if ! grep -qs "brew shellenv" "$rc"; then
-    printf '\n# Homebrew (added by Lastake setup)\n%s\n' "$BREW_LINE" >> "$rc"
+    printf '\n# Homebrew (added by LastTake setup)\n%s\n' "$BREW_LINE" >> "$rc"
     echo "added Homebrew to $rc"
   fi
 done
