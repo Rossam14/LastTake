@@ -80,7 +80,8 @@ def one_line(st: dict) -> str:
 
 
 MY = ROOT / "my"
-SAFE = {"styles/captions/": MY / "styles" / "captions", "fonts/": MY / "fonts"}  # repo folder -> the creator's own
+SAFE = {"styles/captions/": MY / "styles" / "captions", "fonts/": MY / "fonts",  # repo folder -> the creator's own
+        "sfx/": MY / "sfx", "formats/": MY / "formats"}
 GENERATED = {"uv.lock"}
 
 

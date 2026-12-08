@@ -1,0 +1,20 @@
+{
+  "label": "Handwritten: a casual marker-pen look, rising in",
+  "weight": 700,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 0,
+  "outline_color": "#000000",
+  "shadow": "0 3px 12px rgba(0,0,0,0.65)",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "rise",
+  "max_words": 3,
+  "max_chars": 18,
+  "punctuation": "keep",
+  "font": "Caveat",
+  "size": 96,
+  "letter_spacing": 0
+}

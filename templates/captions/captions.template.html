@@ -22,7 +22,7 @@
         .cap-box { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; max-width: 100%;
           column-gap: 0.26em; line-height: 1.12; letter-spacing: -0.01em; text-align: center;
           transform-origin: 50% 70%; will-change: transform, opacity; }
-        .cap-w { display: inline-block; position: relative; white-space: pre; }
+        .cap-w { display: inline-block; position: relative; white-space: pre; transform-origin: 50% 75%; }
         .cap-w .cap-bg { position: absolute; left: -0.16em; right: -0.16em; top: 0.02em; bottom: -0.02em; border-radius: 0.2em; opacity: 0; }
         .cap-w .cap-t { position: relative; }
       </style>
@@ -68,6 +68,9 @@
             box.style.fontSize = STYLE.size + "px";
             box.style.color = STYLE.color;
             box.style.textTransform = STYLE.uppercase ? "uppercase" : "none";
+            box.style.fontStyle = STYLE.italic ? "italic" : "normal";
+            box.style.letterSpacing = (STYLE.letter_spacing ?? -0.01) + "em";
+            box.style.lineHeight = STYLE.line_height || 1.12;
             if (STYLE.box) {
               box.style.background = STYLE.box.color;
               box.style.borderRadius = STYLE.box.radius + "px";
@@ -77,6 +80,8 @@
               const span = document.createElement("span");
               span.className = "cap-w";
               span.style.textShadow = SHADOW;
+              // a word scaled up while said overflows its box: give it room so it doesn't touch its neighbours
+              if (STYLE.current_scale) span.style.margin = `0 ${((STYLE.current_scale - 1) * 1.6).toFixed(3)}em`;
               if (STYLE.highlight_box) {
                 const bg = document.createElement("span");
                 bg.className = "cap-bg";
@@ -97,17 +102,25 @@
           });
 
           const clamp01 = (x) => Math.max(0, Math.min(1, x));
-          const backOut = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+          const backOut = (k, c = 1.6) => 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2);
+          const ENTER = { pop: 0.12, bounce: 0.2, rise: 0.16, fade: 0.1 };
 
           function render(t) {
             for (const g of groups) {
               const on = t >= g.start && t < g.end;
               g.el.style.opacity = on ? 1 : 0;
               if (!on) continue;
-              const k = clamp01((t - g.start) / (STYLE.motion === "pop" ? 0.12 : 0.1));
+              const k = clamp01((t - g.start) / (ENTER[STYLE.motion] || 0.1));
               if (STYLE.motion === "pop") {
                 g.box.style.transform = `scale(${(0.86 + 0.14 * backOut(k)).toFixed(4)})`;
                 g.box.style.opacity = clamp01(k * 2.5);
+              } else if (STYLE.motion === "bounce") {
+                g.box.style.transform = `scale(${(0.55 + 0.45 * backOut(k, 2.8)).toFixed(4)})`;
+                g.box.style.opacity = clamp01(k * 3);
+              } else if (STYLE.motion === "rise") {
+                const e = 1 - Math.pow(1 - k, 3);
+                g.box.style.transform = `translateY(${((1 - e) * 34).toFixed(2)}px)`;
+                g.box.style.opacity = e;
               } else if (STYLE.motion === "fade") {
                 g.box.style.transform = "none";
                 g.box.style.opacity = k;
@@ -118,8 +131,10 @@
               for (const w of g.words) {
                 const said = t >= w.t;
                 const current = said && t < w.end;
-                w.el.style.opacity = STYLE.reveal === "word" && !said ? 0 : 1;
+                // not said yet: hidden ("reveal": "word"), dimmed ("unsaid_opacity", karaoke) or shown
+                w.el.style.opacity = said ? 1 : STYLE.reveal === "word" ? 0 : (STYLE.unsaid_opacity ?? 1);
                 w.el.style.color = STYLE.highlight && current ? STYLE.highlight : STYLE.color;
+                w.el.style.transform = current && STYLE.current_scale ? `scale(${STYLE.current_scale})` : "none";
                 if (w.bg) w.bg.style.opacity = current ? 1 : 0;
               }
             }

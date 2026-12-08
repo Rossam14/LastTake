@@ -1,0 +1,20 @@
+{
+  "label": "Neon: glowing cyan text, the spoken word in pink",
+  "weight": 800,
+  "color": "#EFFFFF",
+  "uppercase": true,
+  "outline": 0,
+  "outline_color": "#000000",
+  "shadow": "0 0 6px #00F0FF, 0 0 18px #00C8FF, 0 0 36px rgba(0,160,255,0.7)",
+  "highlight": "#FF5CF4",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "fade",
+  "max_words": 3,
+  "max_chars": 16,
+  "punctuation": "light",
+  "font": "Poppins ExtraBold",
+  "size": 70,
+  "letter_spacing": 0.02
+}

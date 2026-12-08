@@ -1,0 +1,20 @@
+{
+  "label": "Headline: tall thin uppercase words, the spoken word in orange, rising in",
+  "weight": 400,
+  "color": "#FFFFFF",
+  "uppercase": true,
+  "outline": 5,
+  "outline_color": "#000000",
+  "shadow": "0 6px 18px rgba(0,0,0,0.45)",
+  "highlight": "#FF9A1F",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "rise",
+  "max_words": 2,
+  "max_chars": 14,
+  "punctuation": "light",
+  "font": "Bebas Neue",
+  "size": 118,
+  "letter_spacing": 0.02
+}

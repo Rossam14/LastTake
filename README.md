@@ -10,10 +10,14 @@ Everything runs on your own computer (Mac or Windows). Your footage never gets u
 
 **What it does**
 
-- **Cuts**: removes false starts, repeated takes ("wait, let me redo that"), and long pauses. Keeps your last good take.
-- **Captions**: word-by-word captions in six styles, placed where the app's buttons won't cover them.
-- **Vertical framing**: a horizontal clip becomes vertical by following your face. Optional zooms on cuts or key words.
-- **Extras when you want them**: a hook title for the first seconds, your own music under your voice, motion graphics.
+- **Cuts**: removes false starts, repeated takes ("wait, let me redo that"), long pauses, and optionally "um"s.
+  Keeps your last good take.
+- **Captions**: word-by-word captions in 18 styles and 15 fonts, placed where the app's buttons won't cover them.
+- **Video formats**: ready recipes for product reviews, unboxings, testimonials, tutorials, before/afters, storytimes,
+  listicles, ads, GRWMs and hot takes (structure, hook ideas, the right pacing).
+- **Vertical framing**: a horizontal clip becomes vertical by following your face. Zooms on cuts or key words.
+- **Extras when you want them**: a hook title, sound effects, color looks, a progress bar, your own music,
+  animated follow cards and comment bubbles, motion graphics, voice clean-up, a cover picture for the post.
 - **Checks**: loudness for social apps (-14 LUFS), black or frozen frames, text outside the safe zone, speech without
   captions. Claude looks at the frames before handing the video back.
 
@@ -66,32 +70,71 @@ Claude will:
 
 Then just ask for changes:
 
-> Make it faster paced. Use the yellow highlight captions. The brand is spelled "Lumière".
-> Add a hook: "I tried this for 14 days". Put my song from Downloads under it, quietly.
-> Zoom in when I say "honestly". Make a TikTok version too.
+> Make it faster paced. Use the karaoke captions. The brand is spelled "Lumière".
+> Add a hook: "I tried this for 14 days" with a pop. Put my song from Downloads under it, quietly.
+> Zoom in with a whoosh when I say "honestly". Warmer colors. Make a TikTok version too.
 
 Each change makes a new version (`-v2`, `-v3`…); earlier versions are kept.
 
 ## Caption styles
 
+![The 18 caption styles](styles/captions/previews/gallery.png)
+
 | Style | Looks like |
 |---|---|
-| `clean` (default) | bold white words, black outline, 3 at a time |
-| `highlight` | uppercase, the word being said turns yellow |
+| `bold-pop` | huge condensed uppercase words, the spoken word in green, bouncing in |
+| `boxed` | white text on a dark rounded box, short sentences (native app look) |
+| `clean` | bold white words with a black outline, 3 at a time (the default) |
+| `comic` | yellow comic-book letters with a thick black outline |
+| `elegant` | italic serif in sentence case, soft shadow, rising in (beauty, lifestyle) |
+| `handwritten` | a casual marker-pen look, rising in |
+| `headline` | tall thin uppercase words, the spoken word in orange, rising in |
+| `highlight` | uppercase white words, the word being said in yellow |
+| `karaoke` | the whole line shows dimmed, each word lights up yellow as it's said |
+| `marker` | bold marker letters, the spoken word on a red box |
+| `minimal` | smaller sentence captions with a soft shadow, no animation |
+| `modern` | clean geometric sans in sentence case, the spoken word in sky blue |
+| `neon` | glowing cyan text, the spoken word in pink |
+| `one-word` | one big word at a time, popping in |
+| `rounded` | friendly rounded letters with a purple outline, the spoken word growing |
+| `subtitle-bar` | classic subtitles, white on a dark bar, full sentences |
+| `text-box` | black words on a white rounded box (the apps' own text look) |
 | `word-box` | the word being said sits on a coloured box |
-| `boxed` | white text on a dark rounded box, short sentences |
-| `minimal` | smaller sentence captions, soft shadow, no animation |
-| `one-word` | one big word at a time |
+
+`clean` is the default. Say "use the karaoke captions" or "neon captions" to switch. Fonts included: Montserrat,
+Inter, Poppins, Anton, Bebas Neue, Archivo Black, Bangers, Luckiest Guy, Permanent Marker, Playfair Display, Caveat,
+Lilita One, Outfit, Oswald and Rubik.
 
 **Make it yours:** ask Claude ("make my own caption style with Bebas Neue and a pink highlight, and use it by
 default"). Your fonts, styles and defaults go in the `my/` folder, which updates never touch: when a new version adds
 fonts or styles, yours stay, and a style of yours with the same name as a built-in one keeps winning. Details in
 `my/README.md`. Check a font's license allows video use before adding it.
 
+## Video formats
+
+Say what kind of video it is ("it's a product review", "make it a listicle") and Claude edits it that way:
+
+`product-review` · `unboxing` · `testimonial` · `tutorial` · `before-after` · `storytime` · `listicle` ·
+`problem-solution` (ads) · `grwm` · `hot-take`. Details in `formats/README.md`.
+
+## Extras
+
+Ask for any of these in plain words:
+
+- **Sound effects**: "a pop when the title appears", "a whoosh on each zoom", "a ding when I say done". 16 sounds,
+  listed in `sfx/README.md`.
+- **Color look**: natural, bright, warm, cool, punchy, soft, vintage, black & white.
+- **Progress bar**: a thin bar filling up at the top, so viewers see how long is left.
+- **Follow card, comment bubble, post, chat**: ready-made animated blocks ("add a TikTok follow card at the end
+  with my handle").
+- **Voice clean-up**: light (removes rumble, evens the voice) or strong (also room noise).
+- **Cover picture**: every render also saves a still for the post's cover.
+
 ## Platforms
 
-`reels` (default), `tiktok`, `shorts`, or `all` (safe in all three apps). The platform sets where captions and titles
-may sit so the app's buttons and text don't cover them (`styles/platforms.json`).
+`reels` (default), `tiktok`, `shorts`, `all` (safe in all three apps), or `feed` (a 4:5 feed post). The platform
+sets the frame and where captions and titles may sit so the app's buttons and text don't cover them
+(`styles/platforms.json`).
 
 ## Filming tips that make the cut better
 

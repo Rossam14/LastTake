@@ -1,0 +1,27 @@
+{
+  "label": "Storytime",
+  "for": "Telling something that happened, with a twist or a lesson.",
+  "length": "30–75 s",
+  "structure": [
+    "Hook: start in the middle of the action",
+    "Setup",
+    "Build-up",
+    "The twist",
+    "Lesson or punchline"
+  ],
+  "hooks": [
+    "So this happened yesterday…",
+    "I can't believe I'm telling you this",
+    "Nobody believed me until…"
+  ],
+  "cut_notes": "Keep the storyteller's rhythm and comic pauses; cut retakes and digressions. Jump zoom hides cuts. Punch in on the twist line.",
+  "preset": {
+    "pace": "natural",
+    "captions": {
+      "style": "karaoke"
+    },
+    "camera": {
+      "jump_zoom": 0.05
+    }
+  }
+}

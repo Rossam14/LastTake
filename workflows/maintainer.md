@@ -34,6 +34,10 @@ HyperFrames ships often and a new version can change how a video renders, so eve
 ## Caption styles and platforms
 
 - A style is a JSON file in `styles/captions/` (keys: see `clean.json`). Test it with a render and look at the frames.
+  After adding or changing a style, refresh the README gallery:
+  `uv run tools/preview_styles.py --out styles/captions/previews --gallery` (all styles, ~1 min).
+- Formats (`formats/*.json`) and sound effects (`sfx/`, listed in `sfx/README.md`) follow the same rules: add, don't
+  rename; creators' own go in `my/formats/` and `my/sfx/` and win on the same name.
 - Creators keep their own fonts, styles and defaults in `my/` (gitignored except its README). Lookups go `my/` first,
   then the built-in folder, so a creator's `my/styles/captions/clean.json` beats yours: never rename or remove a
   built-in style or font a creator may rely on (add new ones instead). Nothing in the repo may live under `my/`.

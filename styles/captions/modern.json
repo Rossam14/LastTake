@@ -1,0 +1,19 @@
+{
+  "label": "Modern: clean geometric sans in sentence case, the spoken word in sky blue",
+  "weight": 800,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 4,
+  "outline_color": "#000000",
+  "shadow": "0 4px 14px rgba(0,0,0,0.45)",
+  "highlight": "#6FD3FF",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 18,
+  "punctuation": "light",
+  "font": "Outfit",
+  "size": 72
+}

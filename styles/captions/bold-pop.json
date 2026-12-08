@@ -1,0 +1,20 @@
+{
+  "label": "Bold pop: huge condensed uppercase words, the spoken word in green, bouncing in",
+  "weight": 400,
+  "color": "#FFFFFF",
+  "uppercase": true,
+  "outline": 7,
+  "outline_color": "#000000",
+  "shadow": "0 6px 18px rgba(0,0,0,0.45)",
+  "highlight": "#39FF6A",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "bounce",
+  "max_words": 2,
+  "max_chars": 14,
+  "punctuation": "light",
+  "font": "Anton",
+  "size": 104,
+  "letter_spacing": 0.01
+}

@@ -1,0 +1,20 @@
+{
+  "label": "Marker: bold marker letters, the spoken word on a red box",
+  "weight": 400,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 4,
+  "outline_color": "#000000",
+  "shadow": "0 4px 14px rgba(0,0,0,0.45)",
+  "highlight": "#FFFFFF",
+  "highlight_box": "#FF2D55",
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 16,
+  "punctuation": "light",
+  "font": "Permanent Marker",
+  "size": 80,
+  "letter_spacing": 0
+}

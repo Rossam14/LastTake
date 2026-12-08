@@ -1,0 +1,25 @@
+{
+  "label": "Text box: black words on a white rounded box (the apps' own text look)",
+  "weight": 800,
+  "color": "#111111",
+  "uppercase": false,
+  "outline": 0,
+  "outline_color": "#000000",
+  "shadow": "none",
+  "highlight": null,
+  "highlight_box": null,
+  "box": {
+    "color": "#FFFFFF",
+    "radius": 16,
+    "pad_x": 24,
+    "pad_y": 8
+  },
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 4,
+  "max_chars": 22,
+  "punctuation": "light",
+  "font": "Poppins ExtraBold",
+  "size": 58,
+  "letter_spacing": 0
+}

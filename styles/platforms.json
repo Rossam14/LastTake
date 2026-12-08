@@ -1,5 +1,5 @@
 {
-  "_note": "Where the app's buttons, handle and caption leave the 1080x1920 frame clear. 'bands' are [top, bottom, left, right] in pixels, top to bottom: text and key things stay inside them. The numbers are HyperFrames' own (npx hyperframes check --safe-zone …), so its check and tools/qa.py agree. 'all' is the area clear in all three apps.",
+  "_note": "Where the app's buttons, handle and caption leave the frame clear. 'bands' are [top, bottom, left, right] in pixels, top to bottom: text and key things stay inside them. The 9:16 numbers are HyperFrames' own (npx hyperframes check --safe-zone …), so its check and tools/qa.py agree. 'all' is the area clear in all three apps; 'feed' is a 4:5 feed post with plain title-safe margins.",
   "reels": {
     "label": "Instagram / Facebook Reels",
     "size": [1080, 1920],
@@ -27,5 +27,12 @@
     "fps": 30,
     "bands": [[288, 840, 120, 888], [840, 1248, 120, 780]],
     "hf_safe_zone": null
+  },
+  "feed": {
+    "label": "Instagram / Facebook feed post (4:5)",
+    "size": [1080, 1350],
+    "fps": 30,
+    "bands": [[135, 1215, 108, 972]],
+    "hf_safe_zone": "standard"
   }
 }

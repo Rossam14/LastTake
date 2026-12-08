@@ -1,0 +1,29 @@
+{
+  "label": "Problem / solution (ad)",
+  "for": "A short ad: a pain, then the product as the answer.",
+  "length": "15–35 s",
+  "structure": [
+    "Hook: name the pain in the viewer's words",
+    "Make it real (one example)",
+    "Introduce the product as the fix",
+    "Show it working (real use)",
+    "Clear call to action"
+  ],
+  "hooks": [
+    "If you {pain}, watch this",
+    "I was so tired of {pain} until I found this"
+  ],
+  "cut_notes": "Tight. The first line must state the problem. Keep claims to what the creator experienced; no guaranteed results, no fake numbers. End on the CTA line said on camera.",
+  "preset": {
+    "pace": "tight",
+    "captions": {
+      "style": "highlight"
+    },
+    "camera": {
+      "jump_zoom": 0.06
+    },
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

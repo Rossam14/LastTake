@@ -1,0 +1,25 @@
+{
+  "label": "Subtitle bar: classic subtitles, white on a dark bar, full sentences",
+  "weight": 600,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 0,
+  "outline_color": "#000000",
+  "shadow": "none",
+  "highlight": null,
+  "highlight_box": null,
+  "box": {
+    "color": "rgba(0,0,0,0.82)",
+    "radius": 8,
+    "pad_x": 20,
+    "pad_y": 8
+  },
+  "reveal": "group",
+  "motion": "none",
+  "max_words": 9,
+  "max_chars": 40,
+  "punctuation": "keep",
+  "font": "Inter",
+  "size": 46,
+  "letter_spacing": 0
+}

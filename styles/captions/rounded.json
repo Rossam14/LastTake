@@ -1,0 +1,21 @@
+{
+  "label": "Rounded: friendly rounded letters with a purple outline, the spoken word growing",
+  "weight": 400,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 6,
+  "outline_color": "#4B1FA8",
+  "shadow": "0 6px 0 #2A0E66",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 16,
+  "punctuation": "light",
+  "font": "Lilita One",
+  "size": 86,
+  "current_scale": 1.12,
+  "letter_spacing": 0.01
+}

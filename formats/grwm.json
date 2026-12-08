@@ -1,0 +1,22 @@
+{
+  "label": "Get ready with me",
+  "for": "A chatty routine filmed while getting ready, talking to the camera.",
+  "length": "30–90 s",
+  "structure": [
+    "Hook: the topic you'll talk about while getting ready",
+    "Routine steps with the chat over them",
+    "Final look + sign-off"
+  ],
+  "hooks": [
+    "GRWM while I tell you about {topic}",
+    "Get ready with me for {event}"
+  ],
+  "cut_notes": "Relaxed pacing; trim long silent stretches of applying products. Keep it personal and warm.",
+  "preset": {
+    "pace": "natural",
+    "captions": {
+      "style": "elegant"
+    },
+    "look": "warm"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "label": "Listicle (3 tips)",
+  "for": "A numbered list: tips, mistakes, reasons, products.",
+  "length": "25–45 s",
+  "structure": [
+    "Hook: the list promise",
+    "Tip 1",
+    "Tip 2",
+    "Tip 3 (the best one last)",
+    "Recap or follow CTA"
+  ],
+  "hooks": [
+    "3 things I wish I knew before {topic}",
+    "Stop doing this if you {situation}",
+    "{n} {topic} mistakes everyone makes"
+  ],
+  "cut_notes": "One clear beat per item; cut filler between items. Punch in and a pop/tick sound on each number. Progress bar on.",
+  "preset": {
+    "pace": "tight",
+    "captions": {
+      "style": "headline"
+    },
+    "progress_bar": true,
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

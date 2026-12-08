@@ -220,9 +220,10 @@ def find_font(name: str, hint: str | None = None) -> Path | None:
     def norm(s: str) -> str:
         return re.sub(r"[^a-z0-9]", "", s.lower())
     for base in (MY / "fonts", ROOT / "fonts"):
-        for f in sorted(base.rglob("*")) if base.is_dir() else []:
-            if f.suffix.lower() in FONT_EXT and norm(f.stem).startswith(norm(name)):
-                return f
+        found = [f for f in (base.rglob("*") if base.is_dir() else [])
+                 if f.suffix.lower() in FONT_EXT and norm(f.stem).startswith(norm(name))]
+        if found:  # the closest name: "Playfair Display" → PlayfairDisplay-Variable, not PlayfairDisplay-Italic-Variable
+            return min(found, key=lambda f: (len(norm(f.stem)), f.name))
     return None
 
 

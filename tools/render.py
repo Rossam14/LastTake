@@ -10,6 +10,7 @@
   qa      → automatic checks (tools/qa.py): black or frozen picture, loudness, text outside the safe zone,
             speech without captions → renders/<name>.qa.md; errors must be fixed before posting
   review  → a copy that plays with sound in VS Code (tools/review.py)
+  cover   → renders/<name>.cover.jpg, a still for the post's cover ("cover_at" in project.json, default: the hook)
 
 --name: default <project>-v1, -v2… (never over an earlier render). --quality: draft (fast, for a look), standard
 (default), high (for the final). --start/--end render only part of the video (to check a moment quickly).
@@ -140,7 +141,13 @@ def main() -> None:
         print(line or "QA crashed: " + ((q.stderr or q.stdout).strip().splitlines() or ["no output"])[-1])
         qa_failed = q.returncode != 0
     run([sys.executable, str(TOOLS / "review.py"), str(final)])
-    print(f"video: {rel(final)}")
+    # a cover picture for the post (Reels/TikTok "cover"): "cover_at" in project.json, else the middle of the hook, else 0.5 s
+    hook = project.get("hook") or {}
+    at = project.get("cover_at", float(hook.get("until", 3.0)) / 2 if hook.get("text") else 0.5)
+    cover = renders / f"{name}.cover.jpg"
+    run([ffmpeg(), "-v", "error", "-y", "-ss", f"{float(at) - (a.start or 0):.3f}", "-i", str(final), "-frames:v", "1",
+         "-q:v", "2", str(cover)], check=False)
+    print(f"video: {rel(final)}" + (f"\ncover: {rel(cover)}" if cover.exists() else ""))
     if qa_failed:
         sys.exit("QA found errors: read the .qa.md report and its flagged frames, fix, render again")
 

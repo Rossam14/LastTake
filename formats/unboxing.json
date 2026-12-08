@@ -1,0 +1,27 @@
+{
+  "label": "Unboxing",
+  "for": "Opening a package and first impressions.",
+  "length": "20–40 s",
+  "structure": [
+    "Hook: the box + why it's exciting",
+    "Opening (keep it quick)",
+    "The reveal moment",
+    "Close-up details",
+    "First impression"
+  ],
+  "hooks": [
+    "Unboxing the {product} everyone's talking about",
+    "This came in the mail and I'm obsessed"
+  ],
+  "cut_notes": "Keep genuine reactions (\"wow\", laughs) even if they're not words. Trim fiddling with tape and packaging. A pop sound on the reveal works.",
+  "preset": {
+    "pace": "natural",
+    "captions": {
+      "style": "highlight"
+    },
+    "look": "bright",
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

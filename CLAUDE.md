@@ -23,7 +23,7 @@ checks everything with `tools/doctor.py`. Then offer to edit their first video.
 
 ## Editing a video → `workflows/edit_video.md`
 
-Every video, in this order: `new_project.py` → `transcribe.py` (read `sheet.txt`) → write `cuts.wanted.json` →
+Every video, in this order: `new_project.py` (with `--format` when the kind of video is known) → `transcribe.py` (read `sheet.txt`) → write `cuts.wanted.json` →
 `cut.py` (read `joins.txt`) → `captions.py` (proofread) → `render.py` (in the background) → look at the frames and
 the QA report → hand over the review copy and the final file.
 
@@ -74,7 +74,9 @@ my/                    the creator's own fonts, caption styles, defaults (not tr
 projects/<date-slug>/  one video: raw/ source.mp4 sheet.txt cuts.wanted.json cut.mp4 transcript.txt
                        project.json composition/ (generated) renders/ (the videos to post + QA reports)
 tools/                 the Python tools (each one's --help and docstring explain it)
-styles/captions/       caption styles (JSON); styles/platforms.json: frame size and safe zones per app
+styles/captions/       caption styles (JSON) and previews/; styles/platforms.json: frame size and safe zones per app
+formats/               video formats (product review, tutorial, storytime…): structure, hooks, cut notes, preset
+sfx/                   sound effects (sfx/README.md)
 templates/             the HyperFrames templates build.py fills in
 fonts/                 fonts shipped with the repo (OFL); the creator's own go in my/fonts/
 workflows/             how to do things, step by step

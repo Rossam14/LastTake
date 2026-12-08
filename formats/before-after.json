@@ -1,0 +1,26 @@
+{
+  "label": "Before / after",
+  "for": "A transformation: skin, room, hair, setup, results of a routine.",
+  "length": "15–30 s",
+  "structure": [
+    "Hook: tease the after (\"wait for it\")",
+    "Before",
+    "The process, fast",
+    "The after reveal"
+  ],
+  "hooks": [
+    "Wait for the after",
+    "{time} of {routine}: before vs after"
+  ],
+  "cut_notes": "Fast and visual. Whoosh on the reveal cut. Keep the reveal on screen long enough to see (1.5 s+). Only real footage: never present edited or generated images as real results.",
+  "preset": {
+    "pace": "tight",
+    "captions": {
+      "style": "bold-pop"
+    },
+    "camera": {
+      "jump_zoom": 0.08
+    },
+    "look": "bright"
+  }
+}

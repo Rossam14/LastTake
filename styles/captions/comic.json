@@ -1,0 +1,20 @@
+{
+  "label": "Comic: yellow comic-book letters with a thick black outline",
+  "weight": 400,
+  "color": "#FFE600",
+  "uppercase": true,
+  "outline": 7,
+  "outline_color": "#000000",
+  "shadow": "4px 6px 0 rgba(0,0,0,0.9)",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "bounce",
+  "max_words": 2,
+  "max_chars": 14,
+  "punctuation": "light",
+  "font": "Bangers",
+  "size": 98,
+  "letter_spacing": 0.03
+}

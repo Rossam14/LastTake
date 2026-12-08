@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  The video: cut.mp4 framed for the platform (camera), the captions on top, an optional hook line and music.
+  The video: cut.mp4 framed for the platform (camera) with its colour look, the captions on top, an optional hook
+  line, motion pieces, sound effects, music and progress bar.
   Filled in by tools/build.py. Never edit the generated copy in a project's composition/: change project.json and
   build again.
   Camera: #cam holds the video at its own pixel size; each entry of CAM sets its position and scale at a time
@@ -18,7 +19,8 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: {{WIDTH}}px; height: {{HEIGHT}}px; overflow: hidden; background: #000; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
-      #cam { position: absolute; left: 0; top: 0; width: {{SRC_W}}px; height: {{SRC_H}}px; transform-origin: 0 0; will-change: transform; }
+      #cam { position: absolute; left: 0; top: 0; width: {{SRC_W}}px; height: {{SRC_H}}px; transform-origin: 0 0; will-change: transform;
+        filter: {{LOOK_FILTER}}; }
       #base { position: absolute; left: 0; top: 0; width: {{SRC_W}}px; height: {{SRC_H}}px; }
       /* one rounded band per line, hugging it (the apps' own text look); lines balanced so no word is left alone */
       #hook { position: absolute; left: {{HOOK_LEFT}}px; width: {{HOOK_WIDTH}}px; top: {{HOOK_TOP}}px; text-align: center;
@@ -33,14 +35,17 @@
     </style>
   </head>
   <body>
+    {{LOOK_DEFS}}
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-fps="{{FPS}}">
       <div id="cam">
         <video id="base" src="assets/cut.mp4" data-start="0" data-duration="{{DURATION}}" data-track-index="0" muted playsinline></video>
       </div>
       <audio id="voice" src="assets/cut.mp4" data-start="0" data-duration="{{DURATION}}" data-track-index="20" data-volume="1"></audio>
 {{MUSIC}}
+{{SFX}}
 {{HOOK}}
 {{MOTION}}
+{{PROGRESS}}
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
         data-start="0" data-duration="{{DURATION}}" data-track-index="1" data-track-kind="captions" data-width="{{WIDTH}}" data-height="{{HEIGHT}}"></div>
     </div>
@@ -53,6 +58,9 @@
           else if (c.anim) tl.to("#cam", { ...c.f, duration: c.anim, ease: "power2.out" }, c.t);
           else tl.set("#cam", c.f, c.t);
         });
+        if (document.getElementById("progress-fill")) {
+          tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: {{DURATION}}, ease: "none" }, 0);
+        }
         if (document.getElementById("hook")) {
           tl.fromTo("#hook", { scale: 0.94 }, { scale: 1, duration: 0.22, ease: "back.out(2)" }, 0);
         }

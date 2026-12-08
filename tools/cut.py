@@ -25,6 +25,10 @@ Pace (project.json "pace", or --pace):
 
 Speed (project.json "speed", or --speed): 1.1 plays the whole video 10 % faster, same voice pitch.
 
+Voice clean-up (project.json "audio": {"clean": "light"|"strong"}): light = rumble cut + gentle levelling; strong = also
+background-noise reduction and de-essing, for a noisy room (listen: it can sound processed).
+Fillers (project.json "remove_fillers": true, experimental): every "um", "uh", "erm"… the engine heard is cut out.
+
 Writes cuts.json (the ranges kept, in source time), cut.mp4, transcript.json (the words of cut.mp4, which the captions
 use), and joins.txt: the words heard on each side of every cut, to check that no word is clipped and no take is
 repeated. Read joins.txt before going on.
@@ -89,6 +93,20 @@ def plan(P: Path, pace: dict) -> tuple[list, list, list]:
             continue
         drops.append({"range": [a, b], "why": why})
 
+    if load_project(P).get("remove_fillers"):  # "um", "uh"… cut out where the engine heard them, edges clipped to the
+        words = (read_json(P / "transcript.source.json", {}) or {}).get("words", [])  # neighbouring words
+        def quietest(lo: float, hi: float) -> float:  # the engine's word edges are loose: cut where the sound dips
+            i0, i1 = max(0, int(lo / HOP)), max(int(lo / HOP) + 1, int(hi / HOP))
+            return round((i0 + int(np.argmin(db[i0:i1]))) * HOP, 3)
+        for i, w in enumerate(words):
+            if re.sub(r"[^a-z]", "", w["word"].lower()) in FILLERS:
+                prev_end = words[i - 1]["end"] if i else 0.0
+                nxt = words[i + 1]["start"] if i + 1 < len(words) else total
+                a = quietest(max(prev_end - 0.02, 0.0), max(w["start"] + 0.08, prev_end + 0.06))
+                b = quietest(max(w["end"], a + 0.05), min(nxt + 0.02, total))
+                if b - a > 0.08:
+                    drops.append({"range": [a, b], "why": f"filler \"{w['word']}\""})
+
     sound = [g for g in gaps if not (g[0] <= 0.0 and g[1] >= total)]
     first = next((g[1] for g in sound if g[0] <= 0.0), 0.0)                      # the opening silence ends here
     last = next((g[0] for g in reversed(sound) if g[1] >= total - 0.02), total)   # the closing silence starts here
@@ -126,7 +144,14 @@ def plan(P: Path, pace: dict) -> tuple[list, list, list]:
     return keep, merged, notes
 
 
-def render(src: Path, keep: list, dest: Path, speed: float, fps: int) -> None:
+CLEAN = {  # project.json "audio": {"clean": ...}: voice clean-up applied to the whole cut
+    "light": "highpass=f=80,acompressor=threshold=-21dB:ratio=2.5:attack=8:release=120",
+    "strong": "highpass=f=90,afftdn=nr=12:nf=-35:tn=1,deesser=i=0.3,acompressor=threshold=-22dB:ratio=3:attack=6:release=100",
+}
+FILLERS = {"um", "uh", "uhm", "umm", "erm", "er", "hmm", "mm", "mhm", "ah"}
+
+
+def render(src: Path, keep: list, dest: Path, speed: float, fps: int, clean: str | None = None) -> None:
     parts, labels = [], []
     for i, (s, e) in enumerate(keep):
         d = e - s
@@ -134,8 +159,9 @@ def render(src: Path, keep: list, dest: Path, speed: float, fps: int) -> None:
                      f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},"
                      f"afade=t=out:st={max(0.0, d - FADE):.4f}:d={FADE}[a{i}]")
         labels.append(f"[v{i}][a{i}]")
-    tail = ("[v][a]" if speed == 1 else
-            f"[cv][ca];[cv]setpts=PTS/{speed},fps={fps}[v];[ca]atempo={speed}[a]")
+    vchain = f"setpts=PTS/{speed},fps={fps}" if speed != 1 else "null"
+    achain = ",".join(([f"atempo={speed}"] if speed != 1 else []) + ([CLEAN[clean]] if clean else [])) or "anull"
+    tail = f"[cv][ca];[cv]{vchain}[v];[ca]{achain}[a]"
     graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(keep)}:v=1:a=1" + tail
     script = dest.with_suffix(".filter.txt")
     run([ffmpeg(), "-hide_banner", "-v", "error", "-stats", "-y", "-i", str(src), *filter_script_args(graph, script),
@@ -202,7 +228,10 @@ def main() -> None:
         sys.exit("nothing left to keep: check cuts.wanted.json")
     write_json(P / "cuts.json", {"source": "source.mp4", "pace": pace_name, "speed": speed, "keep": keep, "dropped": dropped})
     print(f"rendering cut.mp4 ({len(keep)} pieces, pace {pace_name}{f', speed {speed}x' if speed != 1 else ''}) …")
-    render(src, keep, P / "cut.mp4", speed, int(project.get("fps", 30)))
+    clean = (project.get("audio") or {}).get("clean") or None
+    if clean and clean not in CLEAN:
+        sys.exit(f"audio clean must be one of: {', '.join(CLEAN)}")
+    render(src, keep, P / "cut.mp4", speed, int(project.get("fps", 30)), clean)
     before, after = duration(src), duration(P / "cut.mp4")
     print(f"{before:.1f} s -> {after:.1f} s")
     for n in notes:

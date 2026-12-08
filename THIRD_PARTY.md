@@ -6,8 +6,11 @@ The code in this repository is MIT (`LICENSE`). It uses the following, each unde
 
 | What | Where | License |
 |---|---|---|
-| Montserrat font | `fonts/montserrat/` | SIL Open Font License 1.1 (`fonts/montserrat/OFL.txt`) |
-| Inter font | `fonts/inter/` | SIL Open Font License 1.1 (`fonts/inter/OFL.txt`) |
+| Fonts: Montserrat, Inter, Poppins, Anton, Bebas Neue, Archivo Black, Bangers, Playfair Display, Caveat, Lilita One, Outfit, Oswald, Rubik (from Google Fonts) | `fonts/<family>/` | SIL Open Font License 1.1 (`OFL.txt` in each folder) |
+| Fonts: Luckiest Guy, Permanent Marker (from Google Fonts) | `fonts/<family>/` | Apache License 2.0 (`LICENSE.txt` in each folder) |
+| Sound effects from Kenney's *Interface Sounds* (pop, pluck, click, tick, blip, toggle, ding, glass, bong, wrong, scratch, swipe-up, swipe-down) | `sfx/` | CC0 1.0, public domain (`sfx/LICENSE-kenney.txt`, www.kenney.nl) |
+| Sound effects whoosh, riser, impact | `sfx/` | made for this repository with ffmpeg; MIT like the code |
+| Caption style preview pictures | `styles/captions/previews/` | made by `tools/preview_styles.py`; MIT like the code |
 | YuNet face detection model (`face_detection_yunet_2023mar.onnx`, OpenCV Zoo) | `tools/models/` | MIT, © 2020 Shiqi Yu (`tools/models/LICENSE-yunet.txt`) |
 
 ## Installed by the setup script or downloaded on first use (not redistributed here)
@@ -18,6 +21,7 @@ The code in this repository is MIT (`LICENSE`). It uses the following, each unde
 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (NVIDIA), downloaded by HyperFrames | speech to text | CC-BY-4.0 |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), installed by HyperFrames | runs Parakeet | Apache-2.0 |
 | Chrome headless shell, downloaded by HyperFrames | renders the frames | Chromium / Google terms |
+| HyperFrames catalog blocks (follow cards, comment, post…), downloaded by `tools/add_block.py` when a creator adds one | animated overlays | Apache-2.0 (HyperFrames registry) |
 | [GSAP](https://gsap.com), loaded from the jsDelivr CDN when rendering | animation timeline | GSAP Standard "No Charge" License |
 | [ffmpeg](https://ffmpeg.org), installed separately | video and audio processing | LGPL / GPL (depending on the build) |
 | [Node.js](https://nodejs.org), installed separately | runs HyperFrames | MIT |

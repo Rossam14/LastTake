@@ -1,0 +1,25 @@
+{
+  "label": "Hot take",
+  "for": "A strong opinion straight to camera.",
+  "length": "15–40 s",
+  "structure": [
+    "Hook: the bold statement",
+    "Why (2–3 reasons)",
+    "Counterpoint you dismiss",
+    "Final line"
+  ],
+  "hooks": [
+    "Unpopular opinion: {opinion}",
+    "I'm going to get hate for this, but…"
+  ],
+  "cut_notes": "Fast and punchy: tight pace, jump zooms, punch in on the strongest words. Keep the creator's own wording.",
+  "preset": {
+    "pace": "tight",
+    "captions": {
+      "style": "bold-pop"
+    },
+    "camera": {
+      "jump_zoom": 0.08
+    }
+  }
+}

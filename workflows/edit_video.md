@@ -19,11 +19,17 @@ and show the options with the result.
 ### 1. Start the project
 
 ```
-uv run tools/new_project.py "<short title>" <clip> [<clip> …] [--platform reels]
+uv run tools/new_project.py "<short title>" <clip> [<clip> …] [--platform reels] [--format product-review]
 ```
 
 Copies the clips into `projects/<date>-<slug>/raw/` (never touched again) and makes `source.mp4`: rotation fixed,
 30 fps, iPhone HDR made normal, joined in order. Takes ~1 s per second of 4K footage.
+
+**Format**: when the video is a known kind (review, unboxing, testimonial, tutorial, before/after, storytime, listicle,
+ad, GRWM, hot take: `formats/README.md`, plus the creator's own in `my/formats/`), pass `--format`. Read that format's
+file: its `structure` and `cut_notes` guide the cuts (step 3), its `hooks` give hook ideas to adapt in the creator's
+own words, and its `preset` already set the project's style, pace and camera. Ask "what kind of video is it?" only if
+it isn't obvious from what they said or the transcript.
 
 ### 2. Transcribe
 
@@ -57,6 +63,9 @@ breathing. Speed (`"speed": 1.1`) when they ask for it faster.
 
 No wanted cuts needed? Skip the file: the pauses are still tightened.
 
+`"remove_fillers": true` cuts every "um", "uh", "erm" the engine heard (experimental: check `joins.txt` and listen;
+leave it off for testimonials and storytimes where hesitations sound human).
+
 ### 4. Cut
 
 ```
@@ -79,8 +88,9 @@ Prints every caption with its time: proofread it. Fix in `project.json` → `"ca
 - `"fixes": [{"from": 3.2, "to": 4.1, "text": "and my skin"}]` for one misheard bit (times in the cut),
 - `"hide": [[0, 2.5]]` for no captions in a range.
 
-Captions show the words as said, spelled right: no rewriting. Styles (`"style"`, in `styles/captions/`):
-`clean` (default), `highlight`, `word-box`, `boxed`, `minimal`, `one-word`. `"position"`: `low` (default) or `middle`.
+Captions show the words as said, spelled right: no rewriting. Styles (`"style"`): 18 in `styles/captions/` (see
+`styles/captions/previews/gallery.png`), plus the creator's own in `my/styles/captions/`. `"position"`: `low`
+(default) or `middle`. To show the creator a style before rendering: `uv run tools/preview_styles.py <style>`.
 A style the creator wants to keep (their font, their colours) goes in `my/styles/captions/<name>.json`, their font
 files in `my/fonts/`, their usual settings in `my/defaults.json` (see `my/README.md`): never edit the built-in ones.
 
@@ -92,8 +102,18 @@ In `project.json` (all described at the top of `tools/build.py`):
 - `"camera": {"jump_zoom": 0.08}`: every other shot slightly closer, hides jump cuts. `"punch": ["@word"]`: a quick
   zoom on a key word.
 - `"music": {"file": "music/track.mp3", "level": -16}`: their own track, put in `projects/<p>/music/`. Never add
-  music they didn't provide.
-- A horizontal clip is made vertical automatically, following the face.
+  music they didn't provide. (For trending sounds, the creator adds them in the app when posting.)
+- `"sfx": [{"at": "@word", "sound": "pop"}]`, `"camera": {"punch_sfx": "whoosh"}`, `"hook": {"sfx": "pop"}`: sound
+  effects (`sfx/README.md`). One or two per video; default volume 0.3, under the voice.
+- `"look": "warm"`: color (natural, bright, warm, cool, punchy, soft, vintage, bw). Subtle on purpose.
+- `"progress_bar": true`: a bar filling up at the top (good for tutorials and lists).
+- `"audio": {"clean": "light"}`: voice clean-up; `"strong"` also reduces room noise (listen: it can sound processed).
+- Animated blocks: `uv run tools/add_block.py projects/<p> tiktok-follow --at 12.5` (list: `--list --tag social`).
+  Replace the placeholder handle, name and avatar in `projects/<p>/motion/<block>.html` / `motion/assets/` with the
+  creator's own. If QA says it's outside the safe zone, place it with `"move": [0, -800]` (and `"scale": 0.9`) on its
+  `"motion"` entry.
+- `"cover_at": 1.2`: when the cover picture (`renders/<name>.cover.jpg`) is taken; default: the hook.
+- A horizontal clip is made vertical automatically, following the face. `"platform": "feed"` makes a 4:5 feed post.
 
 ### 7. Render
 

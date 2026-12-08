@@ -1,0 +1,20 @@
+{
+  "label": "Karaoke: the whole line shows dimmed, each word lights up yellow as it's said",
+  "weight": 900,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 5,
+  "outline_color": "#000000",
+  "shadow": "0 4px 14px rgba(0,0,0,0.45)",
+  "highlight": "#FFE14D",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "none",
+  "max_words": 4,
+  "max_chars": 22,
+  "punctuation": "light",
+  "font": "Montserrat",
+  "size": 70,
+  "unsaid_opacity": 0.45
+}

@@ -1,0 +1,26 @@
+{
+  "label": "Testimonial",
+  "for": "A customer telling their own story with a product or service.",
+  "length": "30–60 s",
+  "structure": [
+    "Hook: the problem they had, in their words",
+    "What they tried before",
+    "The turning point",
+    "What changed for them (their real experience)",
+    "Who they'd recommend it to"
+  ],
+  "hooks": [
+    "I was skeptical about {product}…",
+    "Here's what actually happened after {time}"
+  ],
+  "cut_notes": "Keep their natural pauses and emotion: don't over-tighten. Never cut a sentence so it says more than they said (no invented results). Remove only retakes and off-topic asides.",
+  "preset": {
+    "pace": "none",
+    "captions": {
+      "style": "minimal"
+    },
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

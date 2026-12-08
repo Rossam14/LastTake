@@ -1,0 +1,28 @@
+{
+  "label": "Tutorial / how-to",
+  "for": "Teaching a quick process step by step.",
+  "length": "30–60 s",
+  "structure": [
+    "Hook: the result + how fast",
+    "Step 1",
+    "Step 2",
+    "Step 3",
+    "Result + one tip"
+  ],
+  "hooks": [
+    "How to {result} in 3 steps",
+    "The easiest way to {task} (nobody shows you this)"
+  ],
+  "cut_notes": "Tight pacing: cut every hesitation between steps. Punch in on each step word (\"first\", \"step two\"). A tick sound on each step helps. Progress bar on.",
+  "preset": {
+    "pace": "tight",
+    "captions": {
+      "style": "boxed"
+    },
+    "hook_look": "dark",
+    "progress_bar": true,
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

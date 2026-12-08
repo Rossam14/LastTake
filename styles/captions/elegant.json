@@ -1,0 +1,21 @@
+{
+  "label": "Elegant: italic serif in sentence case, soft shadow, rising in (beauty, lifestyle)",
+  "weight": 700,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 0,
+  "outline_color": "#000000",
+  "shadow": "0 3px 14px rgba(0,0,0,0.6)",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "rise",
+  "max_words": 4,
+  "max_chars": 22,
+  "punctuation": "keep",
+  "font": "Playfair Display Italic",
+  "size": 74,
+  "italic": true,
+  "letter_spacing": 0
+}

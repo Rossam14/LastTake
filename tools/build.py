@@ -19,7 +19,12 @@ Everything comes from project.json (Claude edits it; the creator can too):
   },
   "hook": {"text": "I tried this for 2 weeks", "until": 3.0, "look": "white"}    a title at the top (white|dark|outline)
   "music": {"file": "music/track.mp3", "level": -16, "start": 0}    level = dB under the voice (−16 = clearly under)
-  "motion": [{"file": "motion/title.html", "start": 0.4, "duration": 2.5}]   optional motion pieces (workflows/motion_graphics.md)
+  "motion": [{"file": "motion/title.html", "start": 0.4, "duration": 2.5}]   optional motion pieces (workflows/motion_graphics.md);
+                                    "move": [x, y] (px) and "scale" place a piece, e.g. a block that sits too low
+  "sfx": [{"at": "@honestly", "sound": "pop", "volume": 0.3}]   sound effects (sfx/README.md); also "camera": {"punch_sfx":
+                                    "whoosh"} on each punch-in and "hook": {"sfx": "pop"} when the hook appears
+  "look": "natural"                 colour: natural, bright, warm, cool, punchy, soft, vintage, bw
+  "progress_bar": true              a bar filling up at the top ({"color", "height", "position": "top"|"bottom"})
 
 A horizontal video is made vertical by following the face (tools/face_track.py), one framing per shot, so the
 picture never drifts inside a shot. All times are in cut.mp4 (transcript.txt shows them).
@@ -235,6 +240,77 @@ def hook_html(hook: dict | None, total: float) -> str:
             f"      </div>")
 
 
+LOOKS = {  # "look" in project.json: a light colour treatment of the footage (CSS/SVG filters, rendered by the browser)
+    "natural": "none",
+    "bright": "brightness(1.07) contrast(1.04) saturate(1.06)",
+    "warm": "url(#lk-warm) saturate(1.05)",
+    "cool": "url(#lk-cool) saturate(1.02)",
+    "punchy": "contrast(1.12) saturate(1.22)",
+    "soft": "contrast(0.93) brightness(1.04) saturate(0.95)",
+    "vintage": "sepia(0.3) contrast(0.95) saturate(0.92) brightness(1.03)",
+    "bw": "grayscale(1) contrast(1.1)",
+}
+LOOK_DEFS = ('<svg width="0" height="0" style="position:absolute"><defs>'
+             '<filter id="lk-warm"><feColorMatrix type="matrix" values="1.06 0 0 0 0.01  0 1.01 0 0 0  0 0 0.92 0 0  0 0 0 1 0"/></filter>'
+             '<filter id="lk-cool"><feColorMatrix type="matrix" values="0.95 0 0 0 0  0 1 0 0 0.005  0 0 1.07 0 0.01  0 0 0 1 0"/></filter>'
+             "</defs></svg>")
+SOUND_EXT = (".wav", ".mp3", ".ogg", ".m4a")
+
+
+def find_sound(name: str) -> Path | None:
+    """A sound effect by name: the creator's own in my/sfx/ first, then the ones shipped in sfx/."""
+    for base in (ROOT / "my" / "sfx", ROOT / "sfx"):
+        for ext in SOUND_EXT:
+            if (base / f"{name}{ext}").is_file():
+                return base / f"{name}{ext}"
+    return None
+
+
+def sfx_html(project: dict, assets: Path, total: float, words: list[dict], cam: list[dict]) -> tuple[str, list[str]]:
+    """Sound effects: "sfx": [{"at": "@word" or seconds, "sound": "pop", "volume": 0.5}], plus "camera": {"punch_sfx":
+    "whoosh"} on every punch-in and "hook": {"sfx": "pop"} when the hook appears."""
+    hits = list(project.get("sfx") or [])
+    punch_sfx = (project.get("camera") or {}).get("punch_sfx")
+    if punch_sfx:
+        hits += [{"at": max(0.0, c["t"] - 0.05), "sound": punch_sfx, "volume": 0.35} for c in cam if c.get("anim")]
+    hook = project.get("hook") or {}
+    if hook.get("text") and hook.get("sfx"):
+        hits.append({"at": 0.0, "sound": hook["sfx"], "volume": 0.45})
+    tags, notes = [], []
+    for k, h in enumerate(hits):
+        t = anchor_time(h.get("at", 0), words)
+        src = find_sound(str(h.get("sound", "")))
+        if t is None or not src:
+            notes.append(f"sound {h.get('sound')!r} at {h.get('at')!r}: " + ("word not found" if t is None else
+                         "no such sound (see sfx/README.md or my/sfx/)") + ", skipped")
+            continue
+        if t >= total:
+            continue
+        (assets / "sfx").mkdir(exist_ok=True)
+        sync_file(src, assets / "sfx" / src.name)
+        d = round(min(duration(src), total - t), 3)
+        vol = float(h.get("volume", 0.3))
+        tags.append(f'      <audio id="sfx-{k}" src="assets/sfx/{src.name}" data-start="{round(t, 3)}" data-duration="{d}" '
+                    f'data-track-index="{30 + k}" data-volume="{vol}"></audio>')
+    if tags:
+        notes.append(f"{len(tags)} sound effect(s)")
+    return "\n".join(tags), notes
+
+
+def progress_html(project: dict, W: int, H: int) -> str:
+    """"progress_bar": true or {"color": "#FFFFFF", "height": 8, "position": "top"|"bottom"}: a bar filling up over the video."""
+    pb = project.get("progress_bar")
+    if not pb:
+        return ""
+    pb = pb if isinstance(pb, dict) else {}
+    h = int(pb.get("height", 8))
+    y = 0 if pb.get("position", "top") == "top" else H - h
+    color = html.escape(str(pb.get("color", "#FFFFFF")))
+    return (f'      <div id="progress" style="position:absolute;left:0;top:{y}px;width:{W}px;height:{h}px;'
+            f'background:rgba(0,0,0,0.25)"><div id="progress-fill" style="width:100%;height:100%;background:{color};'
+            f'transform-origin:0 50%"></div></div>')
+
+
 def motion_html(P: Path, project: dict, comp: Path, W: int, H: int, total: float) -> tuple[str, list[str]]:
     """Motion pieces (workflows/motion_graphics.md): sub-compositions from projects/<p>/motion/, mounted above the video
     and under the captions, at their time."""
@@ -252,9 +328,15 @@ def motion_html(P: Path, project: dict, comp: Path, W: int, H: int, total: float
             notes.append(f"motion {src.name} ends after the video ({start + dur:.2f} s > {total} s): cut at the end")
             dur = max(0.1, total - start)
         shutil.copyfile(src, comp / "compositions" / src.name)
+        for extra in ((P / "motion" / "assets").glob("*") if (P / "motion" / "assets").is_dir() else []):
+            sync_file(extra, comp / "assets" / extra.name)  # images a block uses (avatar, logo), as assets/<name>
+        mx, my = (m.get("move") or [0, 0])[:2]
+        scale = float(m.get("scale", 1))
+        place = (f' style="transform: translate({float(mx)}px, {float(my)}px) scale({scale}); transform-origin: 50% 50%"'
+                 if (mx or my or scale != 1) else "")
         tags.append(f'      <div id="motion-{k}" data-composition-id="{cid.group(1)}" data-composition-src="compositions/{src.name}" '
                     f'data-start="{start}" data-duration="{round(dur, 3)}" data-track-index="{3 + k}" data-width="{W}" '
-                    f'data-height="{H}"></div>')
+                    f'data-height="{H}"{place}></div>')
         notes.append(f"motion {src.name} at {start}–{start + dur:.2f} s")
     return "\n".join(tags), notes
 
@@ -294,6 +376,8 @@ def main() -> None:
     fname, fpath = font_file(style)
     fonts = {fname: fpath}
     hook = project.get("hook")
+    if hook and "look" not in hook and project.get("hook_look"):  # a format's default hook look (formats/*.json)
+        hook = {**hook, "look": project["hook_look"]}
     if hook:
         hstyle = load_style(hook["style"]) if hook.get("style") else style
         hn, hp = font_file(hstyle)
@@ -309,11 +393,17 @@ def main() -> None:
     (comp / "compositions" / "captions.html").write_text(captions_html, encoding="utf-8")
 
     motion_tags, motion_notes = motion_html(P, project, comp, W, H, total)
+    sfx_tags, sfx_notes = sfx_html(project, assets, total, tr["words"], cam)
+    look = project.get("look") or "natural"
+    if look not in LOOKS:
+        sys.exit(f"unknown look {look!r}: one of {', '.join(LOOKS)}")
     top_band = spec["bands"][0]
     hook_left, hook_width, _ = centred(W, top_band)
     index = fill((TEMPLATES / "composition" / "index.template.html").read_text(encoding="utf-8"), {
         "TITLE": html.escape(project.get("title", P.name)), "FONT_FACES": faces, "WIDTH": W, "HEIGHT": H, "FPS": fps,
         "DURATION": total, "SRC_W": sw, "SRC_H": sh, "CAM": js(cam), "MUSIC": music_tag, "HOOK": hook_html(hook, total), "MOTION": motion_tags,
+        "SFX": sfx_tags, "LOOK_FILTER": LOOKS[look], "LOOK_DEFS": LOOK_DEFS if look in ("warm", "cool") else "",
+        "PROGRESS": progress_html(project, W, H),
         "HOOK_LEFT": hook_left, "HOOK_WIDTH": hook_width, "HOOK_TOP": top_band[0] + MARGIN,
         "HOOK_FONT": list(fonts)[-1], "HOOK_SIZE": int((hook or {}).get("size", 60))})
     index = re.sub(r"<!--.*?-->\n", "", index, count=1, flags=re.S)
@@ -335,8 +425,12 @@ def main() -> None:
         print(f"   hook: \"{hook.get('text')}\" until {hook.get('until', 3.0)} s")
     if music_note:
         print(f"   {music_note}")
-    for n in motion_notes:
+    for n in motion_notes + sfx_notes:
         print(f"   {n}")
+    if look != "natural":
+        print(f"   look: {look}")
+    if project.get("progress_bar"):
+        print("   progress bar")
     print(f"next: uv run tools/render.py {rel(P)}")
 
 

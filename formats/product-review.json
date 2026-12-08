@@ -1,0 +1,30 @@
+{
+  "label": "Product review",
+  "for": "An honest take on one product you used.",
+  "length": "25–45 s",
+  "structure": [
+    "Hook (0–3 s): the result or the doubt, in one line",
+    "What it is, in one sentence",
+    "2–3 things you noticed, shown on camera",
+    "One honest downside",
+    "Verdict + where to get it"
+  ],
+  "hooks": [
+    "I tried this for 14 days so you don't have to",
+    "Is the {product} worth the hype? Honest review",
+    "I didn't expect this from a {price} {product}"
+  ],
+  "cut_notes": "Keep the honest downside: it makes the review credible. Cut repeated praise. Punch in on the strongest claim the creator makes about their own experience; never add claims they didn't say.",
+  "preset": {
+    "pace": "natural",
+    "captions": {
+      "style": "clean"
+    },
+    "camera": {
+      "jump_zoom": 0.06
+    },
+    "audio": {
+      "clean": "light"
+    }
+  }
+}

@@ -18,6 +18,7 @@ file starts so the best take can be kept.
 from __future__ import annotations
 
 import argparse
+import json
 import datetime as dt
 import re
 import shutil
@@ -25,11 +26,19 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from common import (PROJECTS, audio_stream, display_size, duration, ffmpeg, ffmpeg_has_filter, filter_script_args,
+from common import (MY, PROJECTS, ROOT, audio_stream, display_size, duration, ffmpeg, ffmpeg_has_filter, filter_script_args,
                     fps_of, is_hdr, my_defaults, platform_spec, probe, rel, run, utf8_console, video_stream, write_json)
 
 TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
            "zscale=t=bt709:m=bt709:r=tv")
+
+
+def merge(base: dict, extra: dict) -> dict:
+    """extra over base; nested settings (captions, camera, audio…) are merged key by key, not replaced."""
+    out = dict(base)
+    for k, v in (extra or {}).items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
 
 
 def slugify(text: str) -> str:
@@ -53,6 +62,8 @@ def main() -> None:
     ap.add_argument("title", help="a short name for the video, e.g. \"serum review\"")
     ap.add_argument("clips", nargs="+", help="the raw video files, in order")
     ap.add_argument("--platform", default=None, help="reels (default, or my/defaults.json's), tiktok, shorts, or all (clear in all three): see styles/platforms.json")
+    ap.add_argument("--format", default=None, help="a video format from formats/ or my/formats/ (product-review, "
+                    "tutorial, storytime…): its structure, hooks and starting settings")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
     utf8_console()
@@ -61,6 +72,13 @@ def main() -> None:
     for c in clips:
         if not c.is_file():
             sys.exit(f"not a file: {c}")
+    fmt = {}
+    if a.format:
+        path = next((p for p in (MY / "formats" / f"{a.format}.json", ROOT / "formats" / f"{a.format}.json") if p.is_file()), None)
+        if not path:
+            names = sorted({p.stem for d in (MY / "formats", ROOT / "formats") for p in d.glob("*.json")})
+            sys.exit(f"no format {a.format!r}: one of {', '.join(names)}")
+        fmt = json.loads(path.read_text(encoding="utf-8"))
     mine = my_defaults()
     a.platform = a.platform or mine.get("platform", "reels")
     spec = platform_spec(a.platform)
@@ -122,21 +140,26 @@ def main() -> None:
     script.unlink(missing_ok=True)
     total = duration(out)
 
-    write_json(P / "project.json", {
+    project = {
         "title": a.title,
         "created": a.date,
+        "format": a.format,
         "platform": a.platform,
         "fps": fps,
         "sources": sources,
         "source": {"file": "source.mp4", "size": [tw, th], "duration": round(total, 3)},
-        "pace": mine.get("pace", "natural"),
-        "speed": mine.get("speed", 1.0),
-        "captions": {"style": "clean", "position": "low", "replace": {}, "fixes": [], "hide": [], **(mine.get("captions") or {})},
-        "camera": {"jump_zoom": 0, "punch": [], **(mine.get("camera") or {})},
+        "pace": "natural",
+        "speed": 1.0,
+        "captions": {"style": "clean", "position": "low", "replace": {}, "fixes": [], "hide": []},
+        "camera": {"jump_zoom": 0, "punch": []},
         "hook": None,
         "music": None,
-    })
-    print(f"\n-> {rel(P)}  ({len(clips)} clip{'s' if len(clips) > 1 else ''}, {total:.1f} s, {tw}x{th})")
+    }
+    # the format's starting settings, then the creator's own defaults (theirs win)
+    project = merge(merge(project, fmt.get("preset", {})), {k: v for k, v in mine.items() if k != "platform"})
+    write_json(P / "project.json", project)
+    print(f"\n-> {rel(P)}  ({len(clips)} clip{'s' if len(clips) > 1 else ''}, {total:.1f} s, {tw}x{th}"
+          + (f", format {a.format}" if a.format else "") + ")")
     print(f"next: uv run tools/transcribe.py {rel(P)}")
 
 
