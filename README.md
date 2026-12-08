@@ -1,0 +1,123 @@
+# video-creation
+
+Edit your short vertical videos by talking to Claude. Drop in your raw clips, say what you want, and get back a video
+ready for Reels, TikTok or Shorts: retakes and dead air cut out, captions that match what you say, framed for the
+phone, at the right volume, checked before you post.
+
+Everything runs on your own computer (Mac or Windows). Your footage never gets uploaded anywhere.
+
+**What it does**
+
+- **Cuts**: removes false starts, repeated takes ("wait, let me redo that"), and long pauses. Keeps your last good take.
+- **Captions**: word-by-word captions in six styles, placed where the app's buttons won't cover them.
+- **Vertical framing**: a horizontal clip becomes vertical by following your face. Optional zooms on cuts or key words.
+- **Extras when you want them**: a hook title for the first seconds, your own music under your voice, motion graphics.
+- **Checks**: loudness for social apps (-14 LUFS), black or frozen frames, text outside the safe zone, speech without
+  captions. Claude looks at the frames before handing the video back.
+
+It is built on [HyperFrames](https://github.com/heygen-com/hyperframes) (video from HTML, rendered locally),
+[Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) (speech to text, on your computer) and ffmpeg.
+
+---
+
+## What you need
+
+- A Mac (Apple Silicon or Intel) or a Windows 10/11 PC, with about 5 GB free.
+- A Claude plan that includes Claude Code (Pro or higher; the free plan doesn't).
+- An internet connection for the setup and when rendering.
+
+## Get started (once, about 15 minutes)
+
+1. Install [VS Code](https://code.visualstudio.com/).
+2. In VS Code, open **Extensions** (the four squares on the left), search **Claude Code**, install it and sign in.
+3. Create an empty folder, for example `Documents/Video Creation`, and open it in VS Code (**File → Open Folder…**).
+4. Open Claude Code (the Claude icon) and paste this message:
+
+   > Install video-creation from https://github.com/OWNER/REPO into this folder: clone it with git (install git
+   > first if it's missing), then read its CLAUDE.md and set everything up for me.
+
+Claude downloads the project and installs what it needs (ffmpeg, Node.js, uv, the speech model). Click **Yes** /
+**Allow** when Claude or your computer asks. On a Mac without Homebrew, Claude asks you to paste one line in the
+Terminal app and type your Mac password: that's the only thing you type yourself. At the end, **quit VS Code and open
+it again**, then tell Claude: "check my setup". When it says `All good`, you're ready.
+
+**Prefer not to use git?** On this page click **Code → Download ZIP**, unzip it in your Documents folder, open that
+folder in VS Code (step 3), and type **Set me up** in Claude Code. (With the ZIP, updates mean downloading it again.)
+
+**Updates:** tell Claude "update the tools".
+
+## Your first video
+
+Put your clip(s) in the `inbox/` folder (or drag the file into the chat), then tell Claude what you want:
+
+> Edit the video in inbox. It's a review of a face serum, for Instagram Reels.
+
+Claude will:
+
+1. make a project and transcribe the clip,
+2. pick the cuts (and tell you what it removed),
+3. proofread the captions,
+4. render, look at the frames, run the checks,
+5. give you a preview that plays in VS Code with sound, and the file to post
+   (`projects/<date>-<name>/renders/<name>-v1.mp4`).
+
+Then just ask for changes:
+
+> Make it faster paced. Use the yellow highlight captions. The brand is spelled "Lumière".
+> Add a hook: "I tried this for 14 days". Put my song from Downloads under it, quietly.
+> Zoom in when I say "honestly". Make a TikTok version too.
+
+Each change makes a new version (`-v2`, `-v3`…); earlier versions are kept.
+
+## Caption styles
+
+| Style | Looks like |
+|---|---|
+| `clean` (default) | bold white words, black outline, 3 at a time |
+| `highlight` | uppercase, the word being said turns yellow |
+| `word-box` | the word being said sits on a coloured box |
+| `boxed` | white text on a dark rounded box, short sentences |
+| `minimal` | smaller sentence captions, soft shadow, no animation |
+| `one-word` | one big word at a time |
+
+Styles are small JSON files in `styles/captions/`: copy one, change the font, colours or size, and ask Claude to use
+it. Put a font of your own in `fonts/` (check its license allows it).
+
+## Platforms
+
+`reels` (default), `tiktok`, `shorts`, or `all` (safe in all three apps). The platform sets where captions and titles
+may sit so the app's buttons and text don't cover them (`styles/platforms.json`).
+
+## Filming tips that make the cut better
+
+- When you mess up, pause for a second and start the whole sentence again. The last complete take is kept.
+- Leave a second of silence at the start and the end.
+- Record in a quiet room, phone close to you (or a clip-on mic). Clear sound = accurate captions.
+- Several takes in several files is fine: give them all, in order.
+
+## Privacy
+
+Your video files stay on your computer: transcription, rendering and checks all run locally. Like any Claude Code
+session, what you type and what Claude reads to do the job (the transcript text and a few still frames it checks) is
+sent to Claude. Nothing is posted anywhere for you.
+
+## Troubleshooting
+
+- **Something fails**: ask Claude, or run `uv run tools/doctor.py` and follow the `→` lines.
+- **"uv / ffmpeg / node not found" right after the setup**: quit VS Code completely and open it again.
+- **Colours look washed out** (iPhone HDR): your ffmpeg lacks HDR conversion; the doctor tells you how to fix it.
+- **A render stopped halfway**: close leftover `chrome-headless-shell` processes, then render again.
+- **The video plays without sound in VS Code**: open the preview copy Claude gives you (`.tmp/review/…`), or the file
+  in your normal video player. The file in `renders/` is the one to post.
+
+## For developers
+
+- `tools/` Python tools (each has a `--help`), run with `uv run tools/<name>.py`. `CLAUDE.md` and `workflows/` are the
+  instructions Claude follows.
+- HyperFrames is pinned in `tools/common.py`; see `workflows/maintainer.md` to upgrade it or add tools.
+- Contributions welcome: open an issue or a pull request.
+
+## License
+
+MIT for the code in this repo (`LICENSE`). Third-party software, models and fonts keep their own licenses:
+see `THIRD_PARTY.md`.

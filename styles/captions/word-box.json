@@ -1,0 +1,19 @@
+{
+  "label": "Word box: the word being said sits on a coloured box",
+  "font": "Montserrat",
+  "weight": 800,
+  "size": 70,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 4,
+  "outline_color": "#000000",
+  "shadow": "0 4px 16px rgba(0,0,0,0.4)",
+  "highlight": "#FFFFFF",
+  "highlight_box": "#7C3AED",
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 18,
+  "punctuation": "light"
+}

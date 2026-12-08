@@ -1,0 +1,31 @@
+{
+  "_note": "Where the app's buttons, handle and caption leave the 1080x1920 frame clear. 'bands' are [top, bottom, left, right] in pixels, top to bottom: text and key things stay inside them. The numbers are HyperFrames' own (npx hyperframes check --safe-zone …), so its check and tools/qa.py agree. 'all' is the area clear in all three apps.",
+  "reels": {
+    "label": "Instagram / Facebook Reels",
+    "size": [1080, 1920],
+    "fps": 30,
+    "bands": [[269, 1248, 65, 1015]],
+    "hf_safe_zone": "reels"
+  },
+  "tiktok": {
+    "label": "TikTok",
+    "size": [1080, 1920],
+    "fps": 30,
+    "bands": [[240, 840, 120, 960], [840, 1260, 120, 780]],
+    "hf_safe_zone": "tiktok"
+  },
+  "shorts": {
+    "label": "YouTube Shorts",
+    "size": [1080, 1920],
+    "fps": 30,
+    "bands": [[288, 1248, 48, 888]],
+    "hf_safe_zone": "shorts"
+  },
+  "all": {
+    "label": "Reels + TikTok + Shorts (clear in all three)",
+    "size": [1080, 1920],
+    "fps": 30,
+    "bands": [[288, 840, 120, 888], [840, 1248, 120, 780]],
+    "hf_safe_zone": null
+  }
+}

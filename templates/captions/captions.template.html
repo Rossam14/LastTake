@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  Word-by-word captions, styled by a preset from styles/captions/ (filled in by tools/build.py: never edit the
+  generated copy in a project's composition/, edit the style or project.json and build again).
+  One linear driver sweeps the timeline and sets every caption from its time, so any frame can be rendered alone.
+  Layout: captions sit inside the platform's safe zone, centred; "low" grows upward from just above the
+  bottom safe line, "middle" is centred on the frame's middle band.
+-->
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        {{FONT_FACES}}
+        #cap-root { position: absolute; inset: 0; pointer-events: none; }
+        #cap-stage { position: absolute; }
+        .cap-group { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+        .cap-group.low { bottom: 0; align-items: flex-end; }
+        .cap-group.middle { top: 0; bottom: 0; align-items: center; }
+        .cap-box { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; max-width: 100%;
+          column-gap: 0.26em; line-height: 1.12; letter-spacing: -0.01em; text-align: center;
+          transform-origin: 50% 70%; will-change: transform, opacity; }
+        .cap-w { display: inline-block; position: relative; white-space: pre; }
+        .cap-w .cap-bg { position: absolute; left: -0.16em; right: -0.16em; top: 0.02em; bottom: -0.02em; border-radius: 0.2em; opacity: 0; }
+        .cap-w .cap-t { position: relative; }
+      </style>
+      <div id="cap-root" data-composition-id="captions" data-width="{{WIDTH}}" data-height="{{HEIGHT}}">
+        <div id="cap-stage"></div>
+      </div>
+      <script>
+        (function () {
+          const STYLE = {{STYLE}};
+          const DATA = {{DATA}};
+          const LAYOUT = {{LAYOUT}};
+          const DURATION = {{DURATION}};
+          const stage = document.getElementById("cap-stage");
+
+          stage.style.left = LAYOUT.left + "px";
+          stage.style.width = LAYOUT.width + "px";
+          stage.style.height = LAYOUT.height + "px";
+          if (LAYOUT.position === "middle") stage.style.top = LAYOUT.center_y - LAYOUT.height / 2 + "px";
+          else stage.style.bottom = LAYOUT.bottom + "px";
+
+          // outline = a ring of hard shadows (works on every glyph, unlike text-stroke), then the soft shadow
+          function textShadow() {
+            const parts = [];
+            const r = STYLE.outline || 0;
+            if (r > 0) {
+              for (let k = 0; k < 24; k++) {
+                const a = (k / 24) * Math.PI * 2;
+                parts.push(`${(Math.cos(a) * r).toFixed(2)}px ${(Math.sin(a) * r).toFixed(2)}px 0 ${STYLE.outline_color}`);
+              }
+            }
+            if (STYLE.shadow && STYLE.shadow !== "none") parts.push(STYLE.shadow);
+            return parts.length ? parts.join(", ") : "none";
+          }
+          const SHADOW = textShadow();
+
+          const groups = DATA.groups.map((g) => {
+            const el = document.createElement("div");
+            el.className = "cap-group " + (LAYOUT.position === "middle" ? "middle" : "low");
+            const box = document.createElement("div");
+            box.className = "cap-box";
+            box.style.fontFamily = `"${STYLE.font}", sans-serif`;
+            box.style.fontWeight = STYLE.weight;
+            box.style.fontSize = STYLE.size + "px";
+            box.style.color = STYLE.color;
+            box.style.textTransform = STYLE.uppercase ? "uppercase" : "none";
+            if (STYLE.box) {
+              box.style.background = STYLE.box.color;
+              box.style.borderRadius = STYLE.box.radius + "px";
+              box.style.padding = `${STYLE.box.pad_y}px ${STYLE.box.pad_x}px`;
+            }
+            const words = g.words.map((w, i) => {
+              const span = document.createElement("span");
+              span.className = "cap-w";
+              span.style.textShadow = SHADOW;
+              if (STYLE.highlight_box) {
+                const bg = document.createElement("span");
+                bg.className = "cap-bg";
+                bg.style.background = STYLE.highlight_box;
+                span.appendChild(bg);
+              }
+              const txt = document.createElement("span");
+              txt.className = "cap-t";
+              txt.textContent = w.text;
+              span.appendChild(txt);
+              box.appendChild(span);
+              const next = g.words[i + 1];
+              return { el: span, bg: span.querySelector(".cap-bg"), t: w.t, end: next ? next.t : g.end };
+            });
+            el.appendChild(box);
+            stage.appendChild(el);
+            return { el, box, start: g.start, end: g.end, words };
+          });
+
+          const clamp01 = (x) => Math.max(0, Math.min(1, x));
+          const backOut = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+
+          function render(t) {
+            for (const g of groups) {
+              const on = t >= g.start && t < g.end;
+              g.el.style.opacity = on ? 1 : 0;
+              if (!on) continue;
+              const k = clamp01((t - g.start) / (STYLE.motion === "pop" ? 0.12 : 0.1));
+              if (STYLE.motion === "pop") {
+                g.box.style.transform = `scale(${(0.86 + 0.14 * backOut(k)).toFixed(4)})`;
+                g.box.style.opacity = clamp01(k * 2.5);
+              } else if (STYLE.motion === "fade") {
+                g.box.style.transform = "none";
+                g.box.style.opacity = k;
+              } else {
+                g.box.style.transform = "none";
+                g.box.style.opacity = 1;
+              }
+              for (const w of g.words) {
+                const said = t >= w.t;
+                const current = said && t < w.end;
+                w.el.style.opacity = STYLE.reveal === "word" && !said ? 0 : 1;
+                w.el.style.color = STYLE.highlight && current ? STYLE.highlight : STYLE.color;
+                if (w.bg) w.bg.style.opacity = current ? 1 : 0;
+              }
+            }
+          }
+
+          const tl = gsap.timeline({ paused: true });
+          const driver = { t: 0 };
+          tl.to(driver, { t: DURATION, duration: DURATION, ease: "none", onUpdate: () => render(driver.t) }, 0);
+          render(0);
+          window.__timelines["captions"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

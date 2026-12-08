@@ -1,0 +1,19 @@
+{
+  "label": "Clean: bold white words with a black outline, 3 at a time (the default)",
+  "font": "Montserrat",
+  "weight": 800,
+  "size": 72,
+  "color": "#FFFFFF",
+  "uppercase": false,
+  "outline": 5,
+  "outline_color": "#000000",
+  "shadow": "0 4px 16px rgba(0,0,0,0.45)",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 18,
+  "punctuation": "light"
+}

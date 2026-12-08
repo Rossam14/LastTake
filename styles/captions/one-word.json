@@ -1,0 +1,19 @@
+{
+  "label": "One word: one big word at a time, popping in",
+  "font": "Montserrat",
+  "weight": 900,
+  "size": 104,
+  "color": "#FFFFFF",
+  "uppercase": true,
+  "outline": 7,
+  "outline_color": "#000000",
+  "shadow": "0 6px 20px rgba(0,0,0,0.45)",
+  "highlight": null,
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 1,
+  "max_chars": 14,
+  "punctuation": "light"
+}

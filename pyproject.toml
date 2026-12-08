@@ -1,0 +1,17 @@
+[project]
+name = "video-creation"
+version = "0.1.0"
+description = "Edit vertical videos with Claude Code: cuts, captions, reframing, render and QA, all on your own computer."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "opencv-python>=4.9",   # face tracking (YuNet) and frame reading
+    "rapidocr==3.9.2",      # reads the text on screen in QA (Apache-2.0)
+    "onnxruntime>=1.18",    # runs the OCR models (MIT)
+]
+
+[tool.uv]
+package = false

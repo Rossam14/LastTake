@@ -1,0 +1,19 @@
+{
+  "label": "Highlight: uppercase white words, the word being said in yellow",
+  "font": "Montserrat",
+  "weight": 900,
+  "size": 74,
+  "color": "#FFFFFF",
+  "uppercase": true,
+  "outline": 6,
+  "outline_color": "#000000",
+  "shadow": "0 4px 16px rgba(0,0,0,0.45)",
+  "highlight": "#FFE14D",
+  "highlight_box": null,
+  "box": null,
+  "reveal": "group",
+  "motion": "pop",
+  "max_words": 3,
+  "max_chars": 16,
+  "punctuation": "light"
+}

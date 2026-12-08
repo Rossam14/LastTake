@@ -1,0 +1,29 @@
+# Creators' footage and projects never go in git
+inbox/*
+!inbox/README.md
+projects/*
+!projects/README.md
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+
+# Disposable
+.tmp/
+.hyperframes/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/settings.local.json
