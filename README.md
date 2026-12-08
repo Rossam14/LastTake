@@ -83,8 +83,10 @@ Each change makes a new version (`-v2`, `-v3`…); earlier versions are kept.
 | `minimal` | smaller sentence captions, soft shadow, no animation |
 | `one-word` | one big word at a time |
 
-Styles are small JSON files in `styles/captions/`: copy one, change the font, colours or size, and ask Claude to use
-it. Put a font of your own in `fonts/` (check its license allows it).
+**Make it yours:** ask Claude ("make my own caption style with Bebas Neue and a pink highlight, and use it by
+default"). Your fonts, styles and defaults go in the `my/` folder, which updates never touch: when a new version adds
+fonts or styles, yours stay, and a style of yours with the same name as a built-in one keeps winning. Details in
+`my/README.md`. Check a font's license allows video use before adding it.
 
 ## Platforms
 

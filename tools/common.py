@@ -18,6 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ROOT / "projects"
 TMP = ROOT / ".tmp"
+MY = ROOT / "my"  # the creator's own fonts, caption styles and defaults (my/README.md): updates never touch it
+FONT_EXT = (".ttf", ".otf", ".woff2", ".woff")
 
 # HyperFrames ships new versions often, and a new version can change how a video renders. Every render uses this pin.
 # To upgrade: change it, render one finished project again and compare (README, "Upgrading HyperFrames").
@@ -194,6 +196,39 @@ def project_dir(arg: str) -> Path:
 
 def load_project(P: Path) -> dict:
     return read_json(P / "project.json", {})
+
+
+def style_path(name: str) -> Path | None:
+    """A caption style: the creator's (my/styles/captions/) wins over the built-in one with the same name."""
+    for base in (MY / "styles" / "captions", ROOT / "styles" / "captions"):
+        if (base / f"{name}.json").is_file():
+            return base / f"{name}.json"
+    return None
+
+
+def style_names() -> list[str]:
+    return sorted({p.stem for base in (MY / "styles" / "captions", ROOT / "styles" / "captions") for p in base.glob("*.json")})
+
+
+def find_font(name: str, hint: str | None = None) -> Path | None:
+    """A font file: the style's "font_file" if given (a path from the repo root, or from my/), else the first file in
+    my/fonts/, then fonts/, whose name starts with the font's name ("Montserrat" → Montserrat-Variable.ttf)."""
+    if hint:
+        for base in (ROOT, MY, MY / "fonts"):
+            if (base / hint).is_file():
+                return base / hint
+    def norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+    for base in (MY / "fonts", ROOT / "fonts"):
+        for f in sorted(base.rglob("*")) if base.is_dir() else []:
+            if f.suffix.lower() in FONT_EXT and norm(f.stem).startswith(norm(name)):
+                return f
+    return None
+
+
+def my_defaults() -> dict:
+    """my/defaults.json: the creator's own defaults for new projects (platform, pace, captions, camera…)."""
+    return read_json(MY / "defaults.json", {}) or {}
 
 
 def platform_spec(name: str) -> dict:

@@ -81,6 +81,8 @@ Prints every caption with its time: proofread it. Fix in `project.json` → `"ca
 
 Captions show the words as said, spelled right: no rewriting. Styles (`"style"`, in `styles/captions/`):
 `clean` (default), `highlight`, `word-box`, `boxed`, `minimal`, `one-word`. `"position"`: `low` (default) or `middle`.
+A style the creator wants to keep (their font, their colours) goes in `my/styles/captions/<name>.json`, their font
+files in `my/fonts/`, their usual settings in `my/defaults.json` (see `my/README.md`): never edit the built-in ones.
 
 ### 6. Options (only when asked, or offered once)
 

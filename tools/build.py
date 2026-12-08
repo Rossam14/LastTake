@@ -6,7 +6,8 @@ Everything comes from project.json (Claude edits it; the creator can too):
 
   "platform": "reels"               styles/platforms.json: frame size and safe zone (reels, tiktok, shorts, all)
   "captions": {
-    "style": "clean",               styles/captions/<style>.json (clean, highlight, word-box, boxed, minimal, one-word)
+    "style": "clean",               styles/captions/<style>.json (clean, highlight, word-box, boxed, minimal, one-word),
+                                    or the creator's own in my/styles/captions/ (theirs wins on the same name)
     "position": "low",              low (just above the apps' bottom buttons) or middle
     "offset": 0,                    px, moves the captions up (+) or down (−)
     "replace": {}, "fixes": [], "hide": []      corrections, see tools/captions.py
@@ -35,12 +36,11 @@ import sys
 from pathlib import Path
 
 from captions import key, load_style, project_groups
-from common import (HF_VERSION, ROOT, duration, ffmpeg, load_project, loudness, platform_spec, probe, project_dir,
-                    read_json, rel, run, utf8_console, video_stream, write_json)
+from common import (HF_VERSION, ROOT, duration, ffmpeg, find_font, load_project, loudness, platform_spec, probe,
+                    project_dir, read_json, rel, run, utf8_console, video_stream, write_json)
 from face_track import ensure as ensure_face
 from face_track import shot_face, shots_of
 
-FONTS = {"Montserrat": "fonts/montserrat/Montserrat-Variable.ttf", "Inter": "fonts/inter/Inter-Variable.ttf"}
 TEMPLATES = ROOT / "templates"
 PUNCH_IN = 0.25      # s a punch-in takes
 PUNCH_MIN = 0.8      # s a punch-in must hold before the next cut, else it is skipped
@@ -62,11 +62,11 @@ def fill(text: str, values: dict) -> str:
 
 
 def font_file(style: dict) -> tuple[str, Path]:
-    """The style's font: one shipped in fonts/, or "font_file" (a .ttf/.otf/.woff2 path in this repo) for your own."""
+    """The style's font: the creator's own in my/fonts/ first, then the ones shipped in fonts/ (common.find_font)."""
     name = style["font"]
-    path = ROOT / (style.get("font_file") or FONTS.get(name, ""))
-    if not path.is_file():
-        sys.exit(f"font {name!r} not found: put the file in fonts/ and set \"font_file\" in the style")
+    path = find_font(name, style.get("font_file"))
+    if not path:
+        sys.exit(f"font {name!r} not found: put its file (.ttf, .otf, .woff2) in my/fonts/")
     return name, path
 
 

@@ -8,7 +8,7 @@ project's corrections, in project.json "captions":
   "replace": {"glossier": "Glossier", "in my": "and my"}     every occurrence, matched on whole words, any case
   "fixes":   [{"from": 3.2, "to": 4.1, "text": "and my skin"}]  the words between two times (cut.mp4) replaced
   "hide":    [[0, 2.5]]                                        no captions in these time ranges
-  "style":   "clean"                                            a file in styles/captions/
+  "style":   "clean"                                            a file in styles/captions/ or my/styles/captions/
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-from common import ROOT, load_project, mmss, project_dir, read_json, utf8_console
+from common import load_project, mmss, project_dir, read_json, style_names, style_path, utf8_console
 
 CLAUSE_END = re.compile(r"[,.;:?!…]$")
 NUMBER = re.compile(r"^[$€£]?\d[\d.,%]*$")
@@ -25,10 +25,10 @@ LEAD, TAIL, BRIDGE, GAP = 0.03, 0.35, 0.3, 0.35  # s
 
 
 def load_style(name: str) -> dict:
-    path = ROOT / "styles" / "captions" / f"{name}.json"
-    if not path.exists():
-        names = ", ".join(p.stem for p in sorted(path.parent.glob("*.json")))
-        sys.exit(f"no caption style {name!r}: one of {names}")
+    """styles/captions/<name>.json, or the creator's own in my/styles/captions/ (theirs wins on the same name)."""
+    path = style_path(name)
+    if not path:
+        sys.exit(f"no caption style {name!r}: one of {', '.join(style_names())}")
     return read_json(path)
 
 

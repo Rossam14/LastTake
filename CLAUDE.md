@@ -47,6 +47,9 @@ with `git checkout -- <file>`, and apply again.
 - **Nothing leaves the computer** except what Claude Code itself sends (this conversation, and the frames and
   transcripts you read). Never upload footage anywhere. No paid API, no AI-generated voice, face or footage.
 - **Music only from the creator** (a track they own or licensed). Never download or add music yourself.
+- **The creator's own fonts, caption styles and defaults go in `my/`** (`my/fonts/`, `my/styles/captions/`,
+  `my/defaults.json`: see `my/README.md`), never in `fonts/`, `styles/` or other repo folders, which updates replace.
+  A style in `my/` with a built-in name replaces the built-in one for them.
 - **A render is not finished until you have looked at its frames** (`.tmp/verify/<name>/sheet.png`) and its QA report
   has 0 errors.
 - Never edit `composition/` by hand: change `project.json` (or a style, a template) and render again.
@@ -67,12 +70,13 @@ Upgrading HyperFrames, adding a tool or a caption style, bringing in code from o
 
 ```
 inbox/                 the creator drops raw clips here (not tracked by git)
+my/                    the creator's own fonts, caption styles, defaults (not tracked; updates never touch it)
 projects/<date-slug>/  one video: raw/ source.mp4 sheet.txt cuts.wanted.json cut.mp4 transcript.txt
                        project.json composition/ (generated) renders/ (the videos to post + QA reports)
 tools/                 the Python tools (each one's --help and docstring explain it)
 styles/captions/       caption styles (JSON); styles/platforms.json: frame size and safe zones per app
 templates/             the HyperFrames templates build.py fills in
-fonts/                 fonts shipped with the repo (OFL); add your own here
+fonts/                 fonts shipped with the repo (OFL); the creator's own go in my/fonts/
 workflows/             how to do things, step by step
 setup/                 one-time setup scripts (Mac, Windows)
 .tmp/                  frames to check, review copies, QA pictures: disposable

@@ -6,8 +6,10 @@
 Your videos are never touched: projects/ and inbox/ are not part of the repo.
 Works when this folder is a git clone (the README's install). A folder from a ZIP can't update itself: download the
 new ZIP and move projects/ and inbox/ into it.
-If a file of the repo itself was changed here (a caption style, a template), --apply stops and lists it: copy the
-change into a new file (e.g. styles/captions/my-style.json), put the original back (git checkout -- <file>), update.
+The creator's own fonts, caption styles and defaults live in my/ (my/README.md), which updates never touch. If they
+edited a built-in style or font anyway, --apply keeps their version in my/ under the same name (it still wins) before
+updating; a file they added where the update brings one with the same path is moved to my/ too. Any other changed repo
+file (a tool, a template) stops the update and is listed.
 
 Standard library only, on purpose: it must not hold the packages it is about to update.
 """
@@ -77,6 +79,49 @@ def one_line(st: dict) -> str:
     }[st["state"]]
 
 
+MY = ROOT / "my"
+SAFE = {"styles/captions/": MY / "styles" / "captions", "fonts/": MY / "fonts"}  # repo folder -> the creator's own
+
+
+def free_name(dest: Path) -> Path:
+    k, out = 1, dest
+    while out.exists():
+        out = dest.with_name(f"{dest.stem}-mine{'' if k == 1 else k}{dest.suffix}")
+        k += 1
+    return out
+
+
+def keep_creator_files(dirty: list[str]) -> dict[str, Path]:
+    """Before pulling, the creator's own work is moved into my/, so the update never overwrites it:
+    - a built-in style or font they edited: their version goes to my/ under the same name (so it still wins over the
+      built-in one) and the repo file is put back for the update;
+    - a file they added where the update brings one with the same path: theirs moves to my/ (elsewhere: gets .mine).
+    Returns {repo path: where it was kept}."""
+    kept: dict[str, Path] = {}
+    for f in dirty:
+        dest = next((d / Path(f).name for prefix, d in SAFE.items() if f.startswith(prefix)), None)
+        if dest is None:
+            continue
+        dest = free_name(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / f, dest)
+        git("checkout", "--", f)
+        kept[f] = dest
+    incoming = (git("diff", "--name-only", "--diff-filter=A", "HEAD", "@{u}").stdout or "").splitlines()
+    for f in incoming:
+        local = ROOT / f
+        if not local.exists() or git("ls-files", "--error-unmatch", f).returncode == 0:
+            continue
+        dest = next((d / Path(f).name for prefix, d in SAFE.items() if f.startswith(prefix)), None)
+        dest = free_name(dest) if dest else free_name(local.with_name(local.name + ".mine"))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(local), str(dest))
+        kept[f] = dest
+    for f, dest in kept.items():
+        print(f"kept your version of {f} as {dest.relative_to(ROOT).as_posix()}")
+    return kept
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true", help="install the update")
@@ -97,9 +142,11 @@ def main() -> None:
         print("\nInstall it with: uv run tools/update.py --apply")
         return
 
-    if st["dirty"]:
+    kept = keep_creator_files(st["dirty"])
+    left = [f for f in st["dirty"] if f not in kept]
+    if left:
         print("\nThese files of the repo were changed on this computer, so the update would overwrite them:")
-        print("\n".join(f"  {f}" for f in st["dirty"]))
+        print("\n".join(f"  {f}" for f in left))
         print("Copy each change into a new file, put the original back (git checkout -- <file>), then update again.")
         sys.exit(1)
     r = git("pull", "--ff-only", timeout=300)

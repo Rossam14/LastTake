@@ -34,6 +34,11 @@ HyperFrames ships often and a new version can change how a video renders, so eve
 ## Caption styles and platforms
 
 - A style is a JSON file in `styles/captions/` (keys: see `clean.json`). Test it with a render and look at the frames.
+- Creators keep their own fonts, styles and defaults in `my/` (gitignored except its README). Lookups go `my/` first,
+  then the built-in folder, so a creator's `my/styles/captions/clean.json` beats yours: never rename or remove a
+  built-in style or font a creator may rely on (add new ones instead). Nothing in the repo may live under `my/`.
+  `tools/update.py` moves a creator's edits of built-in styles or fonts into `my/` before pulling, and moves a file of
+  theirs aside when an update adds one at the same path.
 - `styles/platforms.json` copies HyperFrames' safe areas so its check and `tools/qa.py` agree. When an app changes its
   overlay, update both together (or upgrade HyperFrames and copy its numbers).
 

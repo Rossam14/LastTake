@@ -9,7 +9,8 @@ Creates projects/<date>-<slug>/:
                   - iPhone HDR (HLG / Dolby Vision) converted to normal SDR colour, so it doesn't look washed out
                   - vertical clips at 1080x1920 at most; horizontal clips keep up to 4K, so a vertical crop stays sharp
                   - H.264 + AAC, which every tool and the browser renderer read
-  project.json  the project's settings (platform, captions style, camera, music…), edited by Claude or by hand
+  project.json  the project's settings (platform, captions style, camera, music…), edited by Claude or by hand;
+                it starts from my/defaults.json when the creator has one (my/README.md)
 
 Several clips = several takes or parts of one video: they are joined in the given order, and sheet.txt shows where each
 file starts so the best take can be kept.
@@ -25,7 +26,7 @@ import unicodedata
 from pathlib import Path
 
 from common import (PROJECTS, audio_stream, display_size, duration, ffmpeg, ffmpeg_has_filter, filter_script_args,
-                    fps_of, is_hdr, platform_spec, probe, rel, run, utf8_console, video_stream, write_json)
+                    fps_of, is_hdr, my_defaults, platform_spec, probe, rel, run, utf8_console, video_stream, write_json)
 
 TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
            "zscale=t=bt709:m=bt709:r=tv")
@@ -51,7 +52,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("title", help="a short name for the video, e.g. \"serum review\"")
     ap.add_argument("clips", nargs="+", help="the raw video files, in order")
-    ap.add_argument("--platform", default="reels", help="reels (default), tiktok, shorts, or all (clear in all three): see styles/platforms.json")
+    ap.add_argument("--platform", default=None, help="reels (default, or my/defaults.json's), tiktok, shorts, or all (clear in all three): see styles/platforms.json")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
     utf8_console()
@@ -60,6 +61,8 @@ def main() -> None:
     for c in clips:
         if not c.is_file():
             sys.exit(f"not a file: {c}")
+    mine = my_defaults()
+    a.platform = a.platform or mine.get("platform", "reels")
     spec = platform_spec(a.platform)
     fps = spec["fps"]
     P = PROJECTS / f"{a.date}-{slugify(a.title)}"
@@ -126,10 +129,10 @@ def main() -> None:
         "fps": fps,
         "sources": sources,
         "source": {"file": "source.mp4", "size": [tw, th], "duration": round(total, 3)},
-        "pace": "natural",
-        "speed": 1.0,
-        "captions": {"style": "clean", "position": "low", "replace": {}, "fixes": [], "hide": []},
-        "camera": {"jump_zoom": 0, "punch": []},
+        "pace": mine.get("pace", "natural"),
+        "speed": mine.get("speed", 1.0),
+        "captions": {"style": "clean", "position": "low", "replace": {}, "fixes": [], "hide": [], **(mine.get("captions") or {})},
+        "camera": {"jump_zoom": 0, "punch": [], **(mine.get("camera") or {})},
         "hook": None,
         "music": None,
     })

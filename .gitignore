@@ -1,4 +1,6 @@
-# Creators' footage and projects never go in git
+# Creators' footage, projects and own customizations (my/) never go in git
+my/*
+!my/README.md
 inbox/*
 !inbox/README.md
 projects/*
