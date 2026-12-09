@@ -257,12 +257,19 @@ LOOK_DEFS = ('<svg width="0" height="0" style="position:absolute"><defs>'
 SOUND_EXT = (".wav", ".mp3", ".ogg", ".m4a")
 
 
+# Sounds shipped in 0.3.0 and replaced in 0.4.0: projects made before keep a sound on rebuild.
+RENAMED_SOUNDS = {"tick": "click", "toggle": "click", "blip": "pop", "pluck": "pop", "swipe-up": "swipe",
+                  "swipe-down": "swipe", "glass": "ding", "bong": "chime"}
+
+
 def find_sound(name: str) -> Path | None:
-    """A sound effect by name: the creator's own in my/sfx/ first, then the ones shipped in sfx/."""
-    for base in (ROOT / "my" / "sfx", ROOT / "sfx"):
-        for ext in SOUND_EXT:
-            if (base / f"{name}{ext}").is_file():
-                return base / f"{name}{ext}"
+    """A sound effect by name: the creator's own in my/sfx/ first, then the ones shipped in sfx/ (old names of
+    replaced sounds lead to their closest new one)."""
+    for n in (name, RENAMED_SOUNDS.get(name)):
+        for base in (ROOT / "my" / "sfx", ROOT / "sfx"):
+            for ext in SOUND_EXT:
+                if n and (base / f"{n}{ext}").is_file():
+                    return base / f"{n}{ext}"
     return None
 
 
@@ -277,9 +284,13 @@ def sfx_html(project: dict, assets: Path, total: float, words: list[dict], cam: 
     if hook.get("text") and hook.get("sfx"):
         hits.append({"at": 0.0, "sound": hook["sfx"], "volume": 0.45})
     tags, notes = [], []
+    rules = {**(read_json(ROOT / "sfx" / "sounds.json", {}) or {}), **(read_json(ROOT / "my" / "sfx" / "sounds.json", {}) or {})}
+    used: dict[str, list[float]] = {}
     for k, h in enumerate(hits):
         t = anchor_time(h.get("at", 0), words)
         src = find_sound(str(h.get("sound", "")))
+        if t is not None and src:
+            used.setdefault(src.stem, []).append(round(t, 2))
         if t is None or not src:
             notes.append(f"sound {h.get('sound')!r} at {h.get('at')!r}: " + ("word not found" if t is None else
                          "no such sound (see sfx/README.md or my/sfx/)") + ", skipped")
@@ -294,6 +305,17 @@ def sfx_html(project: dict, assets: Path, total: float, words: list[dict], cam: 
                     f'data-track-index="{30 + k}" data-volume="{vol}"></audio>')
     if tags:
         notes.append(f"{len(tags)} sound effect(s)")
+    # sfx/sounds.json: strong sounds only in their moment and once; a few effects per video, not a soundboard
+    if len(tags) > 5:
+        notes.append(f"⚠ {len(tags)} sound effects: too many for a natural video, keep the few that match a moment (sfx/README.md)")
+    for name, times in used.items():
+        r = rules.get(name) or {}
+        cap = r.get("max_per_video")
+        if cap and len(times) > cap:
+            notes.append(f"⚠ \"{name}\" used {len(times)} times (max {cap}): {r.get('use_when', '')}")
+        if r.get("intensity") == "strong":
+            notes.append(f"check \"{name}\" at {', '.join(f'{x} s' for x in times)} is: {r.get('use_when', '')}"
+                         + (f" (not: {r['avoid']})" if r.get("avoid") else ""))
     return "\n".join(tags), notes
 
 

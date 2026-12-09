@@ -1,0 +1,162 @@
+{
+  "_note": "When each sound fits. intensity: subtle (use freely where it matches), medium (a clear accent: a few per video at most), strong (only in its use_when moment, at most max_per_video times). tools/build.py warns when a video breaks these. The creator's own sounds can have the same fields in my/sfx/sounds.json.",
+  "whoosh": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "a cut to a new scene or angle, a punch-in, text sliding in"
+  },
+  "whoosh-fast": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "a quick jump cut or zoom in a fast-paced edit"
+  },
+  "swish": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "a very short accent: a quick text or sticker appearing, a fast camera move"
+  },
+  "swipe": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "a screen or app being swiped, a slide to the next item"
+  },
+  "zoom-in": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "a punch-in on a key word or on the product"
+  },
+  "zoom-out": {
+    "family": "transition",
+    "intensity": "subtle",
+    "use_when": "pulling back out after a punch-in, a wide reveal"
+  },
+  "whoosh-deep": {
+    "family": "transition",
+    "intensity": "medium",
+    "use_when": "a big scene change: the start of the after part, a new chapter of the story",
+    "max_per_video": 2
+  },
+  "pop": {
+    "family": "text",
+    "intensity": "subtle",
+    "use_when": "a caption word, sticker, emoji or price popping on screen"
+  },
+  "click": {
+    "family": "text",
+    "intensity": "subtle",
+    "use_when": "a tap or selection on a phone/computer screen, a checkbox, a button"
+  },
+  "send": {
+    "family": "text",
+    "intensity": "subtle",
+    "use_when": "a message, comment or DM being sent on screen"
+  },
+  "typing": {
+    "family": "text",
+    "intensity": "subtle",
+    "use_when": "typing a message, a search or a caption on screen; keep it under the voice"
+  },
+  "notification": {
+    "family": "alert",
+    "intensity": "subtle",
+    "use_when": "a phone notification, text, DM or comment appearing or being mentioned"
+  },
+  "ding": {
+    "family": "alert",
+    "intensity": "subtle",
+    "use_when": "a point landing: a list item, a checkmark, the right answer"
+  },
+  "chime": {
+    "family": "alert",
+    "intensity": "medium",
+    "use_when": "a key tip, a 'pro tip' card, a small success",
+    "max_per_video": 2
+  },
+  "sparkle": {
+    "family": "alert",
+    "intensity": "medium",
+    "use_when": "a glow or clean-result reveal (skin, hair, a cleaned space, a new product)",
+    "avoid": "anything that isn't visibly shiny or new",
+    "max_per_video": 1
+  },
+  "shutter": {
+    "family": "object",
+    "intensity": "subtle",
+    "use_when": "a photo moment, a freeze frame, a product shot snapping on screen"
+  },
+  "coins": {
+    "family": "object",
+    "intensity": "medium",
+    "use_when": "saving money, a price or a discount shown on screen",
+    "max_per_video": 1
+  },
+  "ka-ching": {
+    "family": "object",
+    "intensity": "strong",
+    "use_when": "a price drop, a deal or a 'worth it' verdict about money",
+    "avoid": "anything not about money",
+    "max_per_video": 1
+  },
+  "ticking": {
+    "family": "object",
+    "intensity": "medium",
+    "use_when": "time pressure said out loud ('only 24 hours', 'in 30 seconds'), low under the voice",
+    "max_per_video": 1
+  },
+  "countdown": {
+    "family": "object",
+    "intensity": "strong",
+    "use_when": "a 3-2-1 countdown shown on screen",
+    "avoid": "anything without a visible countdown",
+    "max_per_video": 1
+  },
+  "scratch": {
+    "family": "moment",
+    "intensity": "strong",
+    "use_when": "a sudden stop or twist ('wait…', 'but here's the thing'), the picture freezing",
+    "avoid": "serious or emotional moments",
+    "max_per_video": 1
+  },
+  "riser": {
+    "family": "build",
+    "intensity": "strong",
+    "use_when": "the 2 seconds right before a reveal (the after, the result, the product); it must end exactly on the reveal cut",
+    "avoid": "anything that isn't followed by a reveal",
+    "max_per_video": 1
+  },
+  "riser-short": {
+    "family": "build",
+    "intensity": "strong",
+    "use_when": "the second right before a quick reveal; ends on the reveal cut",
+    "avoid": "anything that isn't followed by a reveal",
+    "max_per_video": 1
+  },
+  "reverse": {
+    "family": "build",
+    "intensity": "strong",
+    "use_when": "a swell into a reveal or a big cut; ends on it",
+    "avoid": "talking parts with no visual change",
+    "max_per_video": 1
+  },
+  "impact": {
+    "family": "hit",
+    "intensity": "strong",
+    "use_when": "the reveal itself (the after shot, the final result), on the exact frame",
+    "avoid": "ordinary cuts, emotional or serious lines",
+    "max_per_video": 1
+  },
+  "sub-drop": {
+    "family": "hit",
+    "intensity": "strong",
+    "use_when": "a dramatic reveal or a bold statement landing, under the voice",
+    "avoid": "calm, soft or emotional videos",
+    "max_per_video": 1
+  },
+  "bass-hit": {
+    "family": "hit",
+    "intensity": "strong",
+    "use_when": "a beat-synced hit on the hook or the reveal in an energetic edit",
+    "avoid": "calm, soft or emotional videos",
+    "max_per_video": 1
+  }
+}

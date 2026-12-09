@@ -47,6 +47,9 @@ with `git checkout -- <file>`, and apply again.
 - **Nothing leaves the computer** except what Claude Code itself sends (this conversation, and the frames and
   transcripts you read). Never upload footage anywhere. No paid API, no AI-generated voice, face or footage.
 - **Music only from the creator** (a track they own or licensed). Never download or add music yourself.
+- **Sound effects only where they match a moment** (`sfx/README.md`, `sfx/sounds.json`): none unless the creator asks or
+  the format suggests one; strong sounds (riser, impact, sub-drop, bass-hit, scratch, ka-ching, countdown) only in
+  their listed moment, once. Calm or emotional videos get none. Act on the build's sound warnings.
 - **The creator's own fonts, caption styles and defaults go in `my/`** (`my/fonts/`, `my/styles/captions/`,
   `my/defaults.json`: see `my/README.md`), never in `fonts/`, `styles/` or other repo folders, which updates replace.
   A style in `my/` with a built-in name replaces the built-in one for them.

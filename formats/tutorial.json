@@ -13,7 +13,7 @@
     "How to {result} in 3 steps",
     "The easiest way to {task} (nobody shows you this)"
   ],
-  "cut_notes": "Tight pacing: cut every hesitation between steps. Punch in on each step word (\"first\", \"step two\"). A tick sound on each step helps. Progress bar on.",
+  "cut_notes": "Tight pacing: cut every hesitation between steps. Punch in on each step word (\"first\", \"step two\"). Optional: a soft click or ding on each step. Progress bar on.",
   "preset": {
     "pace": "tight",
     "captions": {

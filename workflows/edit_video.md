@@ -103,8 +103,10 @@ In `project.json` (all described at the top of `tools/build.py`):
   zoom on a key word.
 - `"music": {"file": "music/track.mp3", "level": -16}`: their own track, put in `projects/<p>/music/`. Never add
   music they didn't provide. (For trending sounds, the creator adds them in the app when posting.)
-- `"sfx": [{"at": "@word", "sound": "pop"}]`, `"camera": {"punch_sfx": "whoosh"}`, `"hook": {"sfx": "pop"}`: sound
-  effects (`sfx/README.md`). One or two per video; default volume 0.3, under the voice.
+- `"sfx": [{"at": "@word", "sound": "pop"}]`, `"camera": {"punch_sfx": "zoom-in"}`, `"hook": {"sfx": "pop"}`: sound
+  effects. Read `sfx/README.md` first: one to three per video, each on a moment the viewer sees; strong sounds only in
+  the moment listed in `sfx/sounds.json`, once; none in calm or emotional videos. The build prints a warning or a
+  "check" line for each strong sound: verify it. The creator's own sounds: `uv run tools/sfx.py add <file> --name …`.
 - `"look": "warm"`: color (natural, bright, warm, cool, punchy, soft, vintage, bw). Subtle on purpose.
 - `"progress_bar": true`: a bar filling up at the top (good for tutorials and lists).
 - `"audio": {"clean": "light"}`: voice clean-up; `"strong"` also reduces room noise (listen: it can sound processed).

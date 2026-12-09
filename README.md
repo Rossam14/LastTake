@@ -121,8 +121,8 @@ Say what kind of video it is ("it's a product review", "make it a listicle") and
 
 Ask for any of these in plain words:
 
-- **Sound effects**: "a pop when the title appears", "a whoosh on each zoom", "a ding when I say done". 16 sounds,
-  listed in `sfx/README.md`.
+- **Sound effects**: "a pop when the title appears", "a whoosh on each zoom", "a ding when I say done". 27 sounds
+  made for LastTake, each with the moment it fits (`sfx/README.md`), plus free banks for more.
 - **Color look**: natural, bright, warm, cool, punchy, soft, vintage, black & white.
 - **Progress bar**: a thin bar filling up at the top, so viewers see how long is left.
 - **Follow card, comment bubble, post, chat**: ready-made animated blocks ("add a TikTok follow card at the end

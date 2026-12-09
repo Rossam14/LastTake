@@ -14,7 +14,7 @@
     "Stop doing this if you {situation}",
     "{n} {topic} mistakes everyone makes"
   ],
-  "cut_notes": "One clear beat per item; cut filler between items. Punch in and a pop/tick sound on each number. Progress bar on.",
+  "cut_notes": "One clear beat per item; cut filler between items. Punch in on each number; optional soft ding or pop on each. Progress bar on.",
   "preset": {
     "pace": "tight",
     "captions": {

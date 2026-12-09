@@ -8,8 +8,7 @@ The code in this repository is MIT (`LICENSE`). It uses the following, each unde
 |---|---|---|
 | Fonts: Montserrat, Inter, Poppins, Anton, Bebas Neue, Archivo Black, Bangers, Playfair Display, Caveat, Lilita One, Outfit, Oswald, Rubik (from Google Fonts) | `fonts/<family>/` | SIL Open Font License 1.1 (`OFL.txt` in each folder) |
 | Fonts: Luckiest Guy, Permanent Marker (from Google Fonts) | `fonts/<family>/` | Apache License 2.0 (`LICENSE.txt` in each folder) |
-| Sound effects from Kenney's *Interface Sounds* (pop, pluck, click, tick, blip, toggle, ding, glass, bong, wrong, scratch, swipe-up, swipe-down) | `sfx/` | CC0 1.0, public domain (`sfx/LICENSE-kenney.txt`, www.kenney.nl) |
-| Sound effects whoosh, riser, impact | `sfx/` | made for this repository with ffmpeg; MIT like the code |
+| Sound effects (27, `sfx/*.wav`) | `sfx/` | synthesized for this repository from oscillators, noise and filters; MIT like the code |
 | Caption style preview pictures | `styles/captions/previews/` | made by `tools/preview_styles.py`; MIT like the code |
 | YuNet face detection model (`face_detection_yunet_2023mar.onnx`, OpenCV Zoo) | `tools/models/` | MIT, © 2020 Shiqi Yu (`tools/models/LICENSE-yunet.txt`) |
 
