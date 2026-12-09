@@ -1,6 +1,6 @@
 [project]
 name = "lasttake"
-version = "0.3.0"
+version = "0.4.0"
 description = "Edit vertical videos with Claude Code: cuts, captions, reframing, render and QA, all on your own computer."
 readme = "README.md"
 license = "MIT"

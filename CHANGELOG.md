@@ -3,6 +3,19 @@
 What's new in each version, in plain words for creators. `uv run tools/update.py` shows the entries newer than the
 version on your computer. Newest first; each heading starts with the version number.
 
+## 0.4.0 (2026-12-09)
+
+- New sound effects, 27 in all, made for this kit in the style of today's Instagram and TikTok videos: whooshes,
+  swipes, zooms, pop, click, typing, notification, ding, camera shutter, chime, coins, riser, impact, bass hit,
+  record scratch, ka-ching, countdown… No cartoon sounds, no laughs. Hear them all with
+  `uv run tools/sfx.py audition`.
+- A short guide on using sounds well (`sfx/README.md`): one to three per video, always on a real moment, under the voice.
+- Each sound has a tag: subtle, medium or strong. Strong sounds (impact, riser, ka-ching…) say exactly when they fit,
+  and Claude warns when one is used twice, out of its moment, or when a video gets too many sounds.
+- Add a sound you like: "add this sound as whoosh-soft", or pick one from the free banks listed in `sfx/README.md`.
+- Videos made with the old sounds keep a sound when rebuilt: tick, toggle, blip, pluck, swipe-up, swipe-down, glass
+  and bong now play their closest new sound.
+
 ## 0.3.0 (2026-12-08)
 
 - 12 new caption styles (18 in all): karaoke, neon, comic, bold pop, headline, elegant, handwritten, marker, rounded,
